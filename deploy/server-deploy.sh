@@ -1,17 +1,29 @@
 #!/usr/bin/env bash
-# Serverda ishlaydi (GitHub Actions chaqiradi): yangi relizni ochadi, `current`ni almashtiradi,
+# Serverda root sifatida ishlaydi (GitHub Actions ssh orqali chaqiradi, yoki qo'lda).
+# repo/ dagi kodni build qiladi → releases/<sana>-<sha> ga ko'chiradi → `current`ni almashtiradi →
 # servisni qayta ishga tushiradi; sog'lik tekshiruvidan o'tmasa — oldingi relizga qaytaradi.
 set -euo pipefail
 
 APP=/var/www/samalivv
-TAG=${1:-manual}
-REL="$APP/releases/$(date +%Y%m%d-%H%M%S)-$TAG"
-PREV=$(readlink -f "$APP/current" || true)
+REPO="$APP/repo"
 
-mkdir -p "$REL"
-tar xzf "$APP/tmp/release.tgz" -C "$REL"
+cd "$REPO"
+SHA=$(git rev-parse --short HEAD)
+
+# NUXT_PUBLIC_SITE_URL build vaqtida kerak (i18n baseUrl, sitemap)
+set -a; . "$APP/shared/.env"; set +a
+
+npm ci --legacy-peer-deps --no-audit --no-fund
+npm run build
+
+REL="$APP/releases/$(date +%Y%m%d-%H%M%S)-$SHA"
+mkdir -p "$REL/scripts"
+cp -a .output/. "$REL/"
+cp scripts/admin-user.mjs "$REL/scripts/"
+
+PREV=$(readlink -f "$APP/current" || true)
 ln -sfn "$REL" "$APP/current"
-sudo /usr/bin/systemctl restart samalivv
+systemctl restart samalivv
 
 for _ in $(seq 1 30); do
   if curl -fsS -o /dev/null http://127.0.0.1:3000/api/public/settings; then
@@ -23,10 +35,11 @@ for _ in $(seq 1 30); do
   sleep 1
 done
 
-echo "XATO: yangi reliz javob bermadi, orqaga qaytarilmoqda" >&2
+echo "XATO: yangi reliz javob bermadi (journalctl -u samalivv -n 100)" >&2
 if [ -n "$PREV" ] && [ -d "$PREV" ]; then
+  echo "Oldingi relizga qaytarilmoqda: $PREV" >&2
   ln -sfn "$PREV" "$APP/current"
-  sudo /usr/bin/systemctl restart samalivv
+  systemctl restart samalivv
 fi
 rm -rf "$REL"
 exit 1

@@ -59,10 +59,13 @@ Ranglar `assets/css/main.css` dagi CSS o'zgaruvchilarida. `html[data-theme=light
 
 # Serverga deploy (GitHub → VPS)
 
+Kod serverga **faqat GitHub orqali** tushadi: SFTP/FTP/scp ishlatilmaydi, serverda qo'lda fayl
+tahrirlanmaydi (faqat `.env`). Hamma narsa `root` foydalanuvchisi ostida ishlaydi.
+
 ## Arxitektura
 
-Sayt, admin panel va backend — **bitta Nuxt (Nitro) ilova**. Serverda u bitta Node jarayoni sifatida
-`127.0.0.1:3000` da ishlaydi, oldida Nginx turadi va uchta domenni shu jarayonga yo'naltiradi:
+Sayt, admin panel va backend — **bitta Nuxt (Nitro) ilova**. Serverda u bitta Node jarayoni
+(`127.0.0.1:3000`, systemd servisi `samalivv`), oldida Nginx turadi va uchta domenni shu jarayonga yo'naltiradi:
 
 | Domen | DNS yozuvi | Nima ochiladi |
 |---|---|---|
@@ -72,25 +75,29 @@ Sayt, admin panel va backend — **bitta Nuxt (Nitro) ilova**. Serverda u bitta 
 | `api.samalivv.uz` | `api A 189.74.101.80` | faqat `/api/*` (tashqi mijozlar, Telegram webhook) |
 
 ```
-GitHub (main) ──push──▶ GitHub Actions: npm ci → lint → build → release.tgz
-                                   │ scp + ssh
-                                   ▼
-VPS 189.74.101.80:  Nginx :80/:443 ──▶ systemd "samalivv" ──▶ node server/index.mjs :3000
-                    /var/www/samalivv/
-                      ├─ current  → releases/<sana>-<sha>   (har deployda yangi papka)
-                      ├─ releases/                           (oxirgi 5 tasi saqlanadi)
-                      ├─ shared/.env                         (sirlar — repoda YO'Q)
-                      ├─ shared/data/  litsey.db, uploads/, session.key   (ZAXIRA!)
-                      └─ tmp/
+Mac ──git push──▶ GitHub (main) ──▶ GitHub Actions: npm ci → lint
+                                            │ ssh root@189.74.101.80
+                                            ▼
+VPS:  cd /var/www/samalivv/repo && git reset --hard <commit> && bash deploy/server-deploy.sh
+        → npm ci → npm run build → releases/<sana>-<sha> → current → systemctl restart samalivv
+        → sog'lik tekshiruvi (xato bo'lsa — oldingi relizga avtomatik qaytadi)
+
+/var/www/samalivv/
+  ├─ repo/       GitHub'dan clone (faqat o'qish uchun deploy key)
+  ├─ current  →  releases/<sana>-<sha>     (ishlayotgan versiya)
+  ├─ releases/   oxirgi 5 ta build
+  └─ shared/
+       ├─ .env   sirlar — repoda YO'Q
+       └─ data/  litsey.db, uploads/, session.key   (ZAXIRA!)
 ```
 
-Repodagi tayyor fayllar:
-- `.github/workflows/deploy.yml` — CI/CD
-- `deploy/server-deploy.sh` — serverda relizni almashtirish + sog'lik tekshiruvi + avtomatik rollback
+Repodagi deploy fayllari:
+- `.github/workflows/deploy.yml` — CI/CD (lint → serverda deploy)
+- `deploy/server-deploy.sh` — serverda build + reliz almashtirish + rollback
 - `deploy/samalivv.service` — systemd servisi
 - `deploy/nginx/samalivv.uz.conf` — Nginx (3 domen)
 
-## 0. DNS tekshiruvi
+## 1. DNS
 
 Skrinshotdagi yozuvlar to'g'ri: `@`, `admin`, `api` → `189.74.101.80`, `www` → CNAME. Tekshirish:
 
@@ -99,162 +106,232 @@ dig +short samalivv.uz admin.samalivv.uz api.samalivv.uz www.samalivv.uz
 # hammasi 189.74.101.80 qaytarishi kerak
 ```
 
-> ⚠️ **Pochta:** `MX` va `mail` ham `samalivv.uz` → `189.74.101.80` ga qaraydi, SPF esa `ip4:185.196.212.52`
-> ni ko'rsatadi. Agar pochta eski hostingda (185.196.212.52) qolsa — `mail` ni `A 185.196.212.52` ga,
-> `MX` ni `mail.samalivv.uz` ga o'zgartiring, aks holda `@` ko'chgandan keyin xatlar kelmay qoladi.
-> `admin`/`api` dagi TTL `14440` — `14400` ning xato yozilishi, zarari yo'q.
+> ⚠️ **Pochta:** `MX` va `mail` ham `samalivv.uz` → `189.74.101.80` ga qaraydi, SPF esa
+> `ip4:185.196.212.52` ni ko'rsatadi. Pochta eski hostingda (185.196.212.52) bo'lsa — `mail` ni
+> `A 185.196.212.52` ga, `MX` ni `mail.samalivv.uz` ga o'zgartiring, aks holda xatlar kelmay qoladi.
 
-## 1. Serverni tayyorlash (bir marta, root sifatida)
+## 2. Serverni tayyorlash (bir marta, root)
 
 Ubuntu 22.04/24.04 nazarda tutilgan.
 
 ```bash
-# Node 22 (node:sqlite uchun ≥ 22.13), Nginx, certbot
+apt update
+# Node 22 (node:sqlite uchun ≥ 22.13) — o'rnatilgan bo'lsa o'tkazib yuboring
 curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
-apt install -y nodejs nginx certbot python3-certbot-nginx ufw
-node -v   # v22.13+ bo'lishi shart
+apt install -y nodejs git curl nano nginx certbot python3-certbot-nginx sqlite3 ufw
+node -v                      # v22.13+
 
-# Firewall
 ufw allow OpenSSH && ufw allow 'Nginx Full' && ufw enable
 
-# Deploy foydalanuvchisi va papkalar
-adduser --disabled-password --gecos "" deploy
-mkdir -p /var/www/samalivv/{releases,shared/data,tmp}
-chown -R deploy:deploy /var/www/samalivv
-
-# deploy faqat shu servisni qayta ishga tushira olsin
-echo 'deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart samalivv' > /etc/sudoers.d/samalivv
-chmod 440 /etc/sudoers.d/samalivv
+mkdir -p /var/www/samalivv/{releases,shared/data}
 ```
 
-### `.env` (serverda, repoga tushmaydi)
+**RAM 2 GB dan kam bo'lsa** — `npm run build` xotira yetmay to'xtashi mumkin, swap qo'shing:
 
 ```bash
-sudo -u deploy nano /var/www/samalivv/shared/.env
-chmod 600 /var/www/samalivv/shared/.env
+free -h
+fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+echo '/swapfile none swap sw 0 0' >> /etc/fstab
 ```
 
-```ini
-NUXT_PUBLIC_SITE_URL=https://samalivv.uz
-DATA_DIR=/var/www/samalivv/shared/data
-NUXT_SESSION_PASSWORD=<openssl rand -hex 32 natijasi>
-
-ADMIN_USERNAME=admin
-ADMIN_PASSWORD=<kuchli parol — birinchi ishga tushishdan keyin o'chirib qo'ying>
-
-TELEGRAM_CHANNEL=IIVsamAl
-TELEGRAM_BOT_TOKEN=<BotFather tokeni>
-TELEGRAM_WEBHOOK_URL=https://api.samalivv.uz/api/telegram/webhook
-TELEGRAM_WEBHOOK_SECRET=<openssl rand -hex 24 natijasi>
-TELEGRAM_POLL_SECONDS=30
-```
-
-> Webhook'ni HTTPS sertifikat olinganidan **keyin** yoqing (4-qadam). Ungacha `TELEGRAM_WEBHOOK_URL`
-> ni bo'sh qoldirsangiz long-polling ishlaydi.
-
-### systemd va Nginx
-
-Repodagi fayllarni serverga ko'chiring (masalan `scp deploy/samalivv.service deploy/nginx/samalivv.uz.conf root@189.74.101.80:/root/`):
+**Agar oldin `deploy` foydalanuvchisi yaratilgan bo'lsa** — endi kerak emas:
 
 ```bash
-cp /root/samalivv.service /etc/systemd/system/samalivv.service
-systemctl daemon-reload
-systemctl enable samalivv          # birinchi deploydan keyin ishga tushadi
-
-cp /root/samalivv.uz.conf /etc/nginx/sites-available/samalivv.uz
-ln -s /etc/nginx/sites-available/samalivv.uz /etc/nginx/sites-enabled/
-rm -f /etc/nginx/sites-enabled/default
-nginx -t && systemctl reload nginx
+rm -f /etc/sudoers.d/samalivv
+deluser --remove-home deploy
+chown -R root:root /var/www/samalivv
 ```
 
-## 2. GitHub repozitoriya
-
-Loyiha hozircha git'da emas. Lokal kompyuterda:
+## 3. GitHub repozitoriya (Mac'da)
 
 ```bash
+cd ~/projects/IVV_LITSEY_WEBSITE
 git init -b main
+git status        # .env, .data, .output, node_modules ko'rinmasligi kerak
+```
+
+> ⚠️ `.env.example` repoga tushadi — unda **haqiqiy parol/token bo'lmasin**, faqat bo'sh qiymatlar.
+> Haqiqiy qiymatlar faqat serverdagi `/var/www/samalivv/shared/.env` da.
+
+GitHub'da bo'sh **private** repo yarating (README'siz), keyin:
+
+```bash
 git add .
 git commit -m "Initial commit"
-# GitHub'da bo'sh private repo yarating (README'siz), keyin:
 git remote add origin git@github.com:<user>/samalivv.git
 git push -u origin main
 ```
 
-`.gitignore` da `.env`, `.data`, `.output`, `node_modules` bor — sirlar va baza repoga tushmaydi.
-Push qilishdan oldin `git status` da `.env` ko'rinmasligini tekshiring.
+> Birinchi push'da Actions ishga tushib, `deploy` bosqichida xato beradi (sozlamalar hali yo'q) — bu normal.
 
-## 3. GitHub Actions ↔ server ulash
+## 4. Server GitHub'dan kodni o'qiy olsin (deploy key)
 
-**SSH kalit** (lokalda, faqat deploy uchun alohida kalit):
+Serverda:
 
 ```bash
-ssh-keygen -t ed25519 -C "github-deploy" -f ~/.ssh/samalivv_deploy -N ""
-# public qismini serverga:
-ssh-copy-id -i ~/.ssh/samalivv_deploy.pub deploy@189.74.101.80
-# known_hosts qiymati:
-ssh-keyscan -t ed25519 189.74.101.80
+ssh-keygen -t ed25519 -C "samalivv-server" -f /root/.ssh/github_samalivv -N ""
+cat >> /root/.ssh/config <<'CFG'
+Host github.com
+  IdentityFile /root/.ssh/github_samalivv
+  IdentitiesOnly yes
+CFG
+cat /root/.ssh/github_samalivv.pub
 ```
 
-GitHub → repo → **Settings → Environments → New environment `production`**, ichida:
+Chiqqan qatorni GitHub → repo → **Settings → Deploy keys → Add deploy key** ga qo'ying
+(nomi: `server`, **Allow write access — belgilamang**). Keyin:
+
+```bash
+ssh -T git@github.com          # "successfully authenticated" — yes deb javob bering
+git clone git@github.com:<user>/samalivv.git /var/www/samalivv/repo
+```
+
+## 5. `.env` (serverda)
+
+```bash
+nano /var/www/samalivv/shared/.env
+```
+
+```ini
+NUXT_PUBLIC_SITE_URL=https://samalivv.uz
+HOST=127.0.0.1
+PORT=3000
+DATA_DIR=/var/www/samalivv/shared/data
+NUXT_SESSION_PASSWORD=<openssl rand -hex 32>
+
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=<kuchli parol — birinchi kirishdan keyin o'chiring>
+
+TELEGRAM_CHANNEL=IIVsamAl
+TELEGRAM_BOT_TOKEN=<BotFather tokeni>
+TELEGRAM_WEBHOOK_URL=
+TELEGRAM_WEBHOOK_SECRET=<openssl rand -hex 24>
+TELEGRAM_POLL_SECONDS=30
+```
+
+```bash
+chmod 600 /var/www/samalivv/shared/.env
+```
+
+`TELEGRAM_WEBHOOK_URL` HTTPS olingunga qadar bo'sh qoladi (long-polling ishlaydi), 8-qadamda to'ldiriladi.
+
+## 6. systemd va Nginx (fayllar clone qilingan repodan olinadi)
+
+```bash
+cp /var/www/samalivv/repo/deploy/samalivv.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable samalivv
+
+cp /var/www/samalivv/repo/deploy/nginx/samalivv.uz.conf /etc/nginx/sites-available/samalivv.uz
+ln -sf /etc/nginx/sites-available/samalivv.uz /etc/nginx/sites-enabled/samalivv.uz
+rm -f /etc/nginx/sites-enabled/default
+nginx -t
+```
+
+Nginx'ni hali reload qilmang, agar eski sayt 80-portda ishlayotgan bo'lsa — 7-qadamda.
+
+## 7. Birinchi deploy (serverda qo'lda)
+
+**Eski saytni to'xtating** (`~/litsey_web_site` dan ishlayotgan nusxa):
+
+```bash
+ss -ltnp | grep -E ':(80|443|3000)\b'     # kim band qilganini ko'ring
+pm2 delete all 2>/dev/null; pm2 unstartup 2>/dev/null   # pm2 bo'lsa
+# pm2 bo'lmasa: ss chiqargan pid=<N> ni to'xtating:  kill <N>
+```
+
+Eski saytda admin orqali kiritilgan ma'lumot bo'lsa (bo'lmasa o'tkazib yuboring):
+
+```bash
+cp -a ~/litsey_web_site/.data/. /var/www/samalivv/shared/data/
+```
+
+Build va ishga tushirish:
+
+```bash
+bash /var/www/samalivv/repo/deploy/server-deploy.sh     # oxirida "OK: ..." chiqishi kerak
+systemctl reload nginx
+systemctl status samalivv
+curl -I -H 'Host: samalivv.uz' http://127.0.0.1
+```
+
+Brauzerda `http://samalivv.uz` ochilsa — eski papkani arxivlab qo'ying:
+`tar czf /root/litsey_web_site-old.tgz -C /root litsey_web_site && rm -rf /root/litsey_web_site`.
+
+## 8. HTTPS, Telegram webhook, admin
+
+```bash
+certbot --nginx -d samalivv.uz -d www.samalivv.uz -d admin.samalivv.uz -d api.samalivv.uz \
+  --redirect -m <email> --agree-tos
+certbot renew --dry-run
+```
+
+- `.env` da `TELEGRAM_WEBHOOK_URL=https://api.samalivv.uz/api/telegram/webhook` → `systemctl restart samalivv`.
+- `https://admin.samalivv.uz` → `ADMIN_USERNAME`/`ADMIN_PASSWORD` bilan kiring, keyin `.env` dan
+  `ADMIN_PASSWORD` ni olib tashlab `systemctl restart samalivv`.
+- Admin qo'shish / parolni almashtirish:
+  ```bash
+  set -a; . /var/www/samalivv/shared/.env; set +a
+  node /var/www/samalivv/current/scripts/admin-user.mjs <login>
+  ```
+
+> Admin sessiya cookie'si `Secure` — admin panelga faqat HTTPS orqali kiriladi.
+
+## 9. GitHub Actions → server (avtomatik deploy)
+
+Mac'da Actions uchun alohida kalit yarating:
+
+```bash
+ssh-keygen -t ed25519 -C "github-actions" -f ~/.ssh/samalivv_actions -N ""
+cat ~/.ssh/samalivv_actions.pub      # bitta qator — nusxalang
+ssh-keyscan -t ed25519 189.74.101.80 # SSH_KNOWN_HOSTS qiymati
+```
+
+Serverda public kalitni qo'shing (o'rniga nusxalangan qatorni qo'ying):
+
+```bash
+echo 'ssh-ed25519 AAAA... github-actions' >> /root/.ssh/authorized_keys
+chmod 600 /root/.ssh/authorized_keys
+grep -i '^PermitRootLogin' /etc/ssh/sshd_config   # "yes" yoki "prohibit-password" bo'lishi kerak
+```
+
+GitHub → repo → **Settings → Environments → New environment `production`**:
 
 | Turi | Nomi | Qiymati |
 |---|---|---|
-| Secret | `SSH_PRIVATE_KEY` | `~/.ssh/samalivv_deploy` fayl mazmuni (to'liq, BEGIN/END qatorlari bilan) |
+| Secret | `SSH_PRIVATE_KEY` | `~/.ssh/samalivv_actions` fayl mazmuni (BEGIN/END qatorlari bilan) |
 | Secret | `SSH_KNOWN_HOSTS` | `ssh-keyscan` natijasi |
 | Variable | `SSH_HOST` | `189.74.101.80` |
-| Variable | `SSH_USER` | `deploy` |
-| Variable | `SITE_URL` | `https://samalivv.uz` |
 
-Ixtiyoriy: environment'da **Required reviewers** yoqilsa, har deploy qo'lda tasdiqlanadi.
+Tekshirish: **Actions → Deploy → Run workflow**. Yashil bo'lsa — tayyor, endi har `main` ga push avtomatik deploy.
 
-## 4. Birinchi deploy va HTTPS
-
-1. GitHub → **Actions → Deploy → Run workflow** (yoki `main` ga push).
-2. Workflow: `npm ci` → `lint` → `build` → `release.tgz` serverga → `server-deploy.sh`
-   (yangi reliz, `current` almashadi, servis qayta ishga tushadi, `/api/public/settings` javob bermasa — oldingi relizga qaytadi).
-3. Serverda tekshirish:
-   ```bash
-   systemctl status samalivv
-   journalctl -u samalivv -f
-   curl -I http://samalivv.uz
-   ```
-4. SSL sertifikat (DNS server IP'ga qaragandan keyin):
-   ```bash
-   certbot --nginx -d samalivv.uz -d www.samalivv.uz -d admin.samalivv.uz -d api.samalivv.uz \
-     --redirect -m <email> --agree-tos
-   certbot renew --dry-run      # avtomatik yangilanish tekshiruvi
-   ```
-5. HTTPS ishlagach `.env` dagi `TELEGRAM_WEBHOOK_URL` ni to'ldirib `sudo systemctl restart samalivv`.
-6. `https://admin.samalivv.uz` → kirish. Keyin `.env` dan `ADMIN_PASSWORD` ni olib tashlang.
-   Admin qo'shish / parolni almashtirish (serverda):
-   ```bash
-   sudo -u deploy bash -c 'set -a; . /var/www/samalivv/shared/.env; cd /var/www/samalivv/current && node scripts/admin-user.mjs <login>'
-   ```
-
-> Admin sessiya cookie'si `Secure` — admin panel faqat HTTPS orqali kiradi. HTTPS'dan oldin sinash
-> kerak bo'lsa vaqtincha `.env` ga `COOKIE_SECURE=false` qo'shing va keyin albatta olib tashlang.
-
-## 5. Kundalik ish
+## 10. Kundalik ish
 
 ```bash
-git checkout -b feature/...      # o'zgartirish
-npm run lint && npm run build    # lokal tekshiruv
-git push → Pull Request → main ga merge   # avtomatik deploy
+git checkout -b feature/...
+npm run lint && npm run build      # lokal tekshiruv
+git push                           # → Pull Request → main ga merge → avtomatik deploy
 ```
 
-- **Rollback:** GitHub → Actions → oldingi muvaffaqiyatli run → *Re-run jobs*; yoki serverda
-  `ln -sfn /var/www/samalivv/releases/<oldingi> /var/www/samalivv/current && sudo systemctl restart samalivv`.
-- **Loglar:** `journalctl -u samalivv -n 200`, `/var/log/nginx/error.log`.
+- **Deploy jarayoni:** lint → serverda `git reset --hard <commit>` → `npm ci` → `build` → yangi reliz →
+  restart → `/api/public/settings` tekshiruvi. Build yoki tekshiruv xato bo'lsa eski versiya ishlashda qoladi.
+- **Rollback:** GitHub'da oldingi commit'ni `git revert` qilib push qiling; yoki serverda tezkor:
+  `ls /var/www/samalivv/releases` → `ln -sfn /var/www/samalivv/releases/<oldingi> /var/www/samalivv/current && systemctl restart samalivv`.
+- **Loglar:** `journalctl -u samalivv -f`, `/var/log/nginx/error.log`.
+- `deploy/samalivv.service` yoki nginx konfiguratsiyasi o'zgarsa, deploydan keyin 6-qadamdagi `cp` buyrug'ini
+  qayta bajaring (`systemctl daemon-reload` / `nginx -t && systemctl reload nginx`). Nginx faylini qayta
+  ko'chirsangiz, certbot qo'shgan SSL qatorlari yo'qoladi — keyin `certbot --nginx ...` ni qayta ishga tushiring.
 - Baza va yuklangan fayllar `shared/data` da — deploy ularga tegmaydi.
 
-## 6. Zaxira nusxa (majburiy)
+## 11. Zaxira nusxa (majburiy)
 
-`shared/data` (SQLite baza + rasmlar + sessiya kaliti) yagona haqiqiy ma'lumot manbai. Har kuni:
+`shared/data` (SQLite baza + rasmlar + sessiya kaliti) — saytning yagona haqiqiy ma'lumoti.
 
 ```bash
-# /etc/cron.d/samalivv-backup
-30 3 * * * deploy sqlite3 /var/www/samalivv/shared/data/litsey.db ".backup /var/www/samalivv/tmp/litsey.db" && tar czf /var/backups/samalivv-$(date +\%F).tgz -C /var/www/samalivv/tmp litsey.db -C /var/www/samalivv/shared/data uploads session.key && find /var/backups -name 'samalivv-*.tgz' -mtime +14 -delete
+mkdir -p /var/backups/samalivv
+cat > /etc/cron.d/samalivv-backup <<'CRON'
+30 3 * * * root sqlite3 /var/www/samalivv/shared/data/litsey.db ".backup /tmp/litsey.db" && tar czf /var/backups/samalivv/$(date +\%F).tgz -C /tmp litsey.db -C /var/www/samalivv/shared/data uploads session.key && rm -f /tmp/litsey.db && find /var/backups/samalivv -name '*.tgz' -mtime +14 -delete
+CRON
 ```
 
-(`apt install sqlite3`, `/var/backups` ga `deploy` yozish huquqini bering.) Nusxalarni boshqa
-serverga/bulutga ham ko'chirib turing.
+Nusxalarni vaqti-vaqti bilan boshqa joyga (bulut, boshqa server) ham ko'chirib turing.

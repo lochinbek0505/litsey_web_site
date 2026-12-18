@@ -4,7 +4,6 @@ Description=IIV Samarqand akademik litseyi (Nuxt)
 After=network.target
 
 [Service]
-User=deploy
 WorkingDirectory=/var/www/samalivv/current
 EnvironmentFile=/var/www/samalivv/shared/.env
 Environment=NODE_ENV=production
