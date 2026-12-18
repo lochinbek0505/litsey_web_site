@@ -1,0 +1,32 @@
+[
+  { "id": "konstitutsiya", "cat": "law", "kind": "lex", "url": "https://lex.uz/docs/-6445145", "number": "", "date": "2023-04-30",
+    "title": { "uz": "O'zbekiston Respublikasi Konstitutsiyasi", "ru": "Конституция Республики Узбекистан", "en": "Constitution of the Republic of Uzbekistan" } },
+  { "id": "talim", "cat": "law", "kind": "lex", "url": "https://lex.uz/docs/-5013007", "number": "O'RQ-637", "date": "2020-09-23",
+    "title": { "uz": "Ta'lim to'g'risida", "ru": "Об образовании", "en": "On Education" } },
+  { "id": "iio", "cat": "law", "kind": "lex", "url": "https://lex.uz/docs/-3027843", "number": "O'RQ-407", "date": "2016-09-16",
+    "title": { "uz": "Ichki ishlar organlari to'g'risida", "ru": "Об органах внутренних дел", "en": "On Internal Affairs Bodies" } },
+  { "id": "bola", "cat": "law", "kind": "lex", "url": "https://lex.uz/docs/-1297315", "number": "O'RQ-139", "date": "2008-01-07",
+    "title": { "uz": "Bola huquqlarining kafolatlari to'g'risida", "ru": "О гарантиях прав ребёнка", "en": "On Guarantees of the Rights of the Child" } },
+  { "id": "yoshlar", "cat": "law", "kind": "lex", "url": "https://lex.uz/docs/-3026246", "number": "O'RQ-406", "date": "2016-09-14",
+    "title": { "uz": "Yoshlarga oid davlat siyosati to'g'risida", "ru": "О государственной молодёжной политике", "en": "On State Youth Policy" } },
+  { "id": "korrupsiya", "cat": "law", "kind": "lex", "url": "https://lex.uz/docs/-3088008", "number": "O'RQ-419", "date": "2017-01-03",
+    "title": { "uz": "Korrupsiyaga qarshi kurashish to'g'risida", "ru": "О противодействии коррупции", "en": "On Combating Corruption" } },
+  { "id": "murojaat", "cat": "law", "kind": "lex", "url": "https://lex.uz/docs/-2509996", "number": "O'RQ-378", "date": "2014-12-03",
+    "title": { "uz": "Jismoniy va yuridik shaxslarning murojaatlari to'g'risida", "ru": "Об обращениях физических и юридических лиц", "en": "On Appeals of Individuals and Legal Entities" } },
+  { "id": "shaxsiy", "cat": "law", "kind": "lex", "url": "https://lex.uz/docs/-4396419", "number": "O'RQ-547", "date": "2019-07-02",
+    "title": { "uz": "Shaxsga doir ma'lumotlar to'g'risida", "ru": "О персональных данных", "en": "On Personal Data" } },
+
+  { "id": "nizom", "cat": "internal", "kind": "request",
+    "title": { "uz": "Litsey Nizomi", "ru": "Устав лицея", "en": "Lyceum Charter" } },
+  { "id": "tartib", "cat": "internal", "kind": "request",
+    "title": { "uz": "Kursantlarning ichki tartib qoidalari", "ru": "Правила внутреннего распорядка курсантов", "en": "Cadet code of conduct" } },
+  { "id": "qabul-tartibi", "cat": "internal", "kind": "page", "url": "/admission",
+    "title": { "uz": "Qabul shartlari va bosqichlari", "ru": "Условия и этапы приёма", "en": "Admission rules and stages" } },
+  { "id": "jadval", "cat": "internal", "kind": "page", "url": "/education",
+    "title": { "uz": "O'quv rejasi va dars jadvali", "ru": "Учебный план и расписание", "en": "Curriculum and timetable" } },
+
+  { "id": "ariza", "cat": "form", "kind": "print", "url": "/documents/ariza",
+    "title": { "uz": "Litseyga qabul qilish uchun ariza (namuna)", "ru": "Заявление о приёме в лицей (образец)", "en": "Admission application (template)" } },
+  { "id": "hujjatlar-royxati", "cat": "form", "kind": "page", "url": "/admission#h-docs",
+    "title": { "uz": "Topshiriladigan hujjatlar ro'yxati", "ru": "Перечень подаваемых документов", "en": "List of required documents" } }
+]

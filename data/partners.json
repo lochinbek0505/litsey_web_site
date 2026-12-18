@@ -1,0 +1,62 @@
+[
+  {
+    "id": "samdu",
+    "mono": "SamDU",
+    "name": {
+      "uz": "Sharof Rashidov nomidagi Samarqand davlat universiteti",
+      "ru": "Самаркандский государственный университет имени Шарофа Рашидова",
+      "en": "Sharof Rashidov Samarkand State University"
+    },
+    "slug": "ilmiy-amaliy-seminar-trening-tashkil-etildi-5934"
+  },
+  {
+    "id": "sdpi",
+    "mono": "SamDPI",
+    "name": {
+      "uz": "Samarqand davlat pedagogika instituti",
+      "ru": "Самаркандский государственный педагогический институт",
+      "en": "Samarkand State Pedagogical Institute"
+    },
+    "slug": "joriy-yilning-21-noyabr-kuni-samarqand-davlat-pedagogika-ins-6162"
+  },
+  {
+    "id": "lib",
+    "mono": "AKM",
+    "name": {
+      "uz": "A.S. Pushkin nomidagi Samarqand viloyat axborot-kutubxona markazi",
+      "ru": "Самаркандский областной информационно-библиотечный центр им. А.С. Пушкина",
+      "en": "A.S. Pushkin Samarkand Regional Information-Library Centre"
+    },
+    "slug": "infolib-ozbekiston-2026-xv-milliy-axborot-kutubxona-haftalig-6081"
+  },
+  {
+    "id": "bmba",
+    "mono": "BMBA",
+    "name": {
+      "uz": "Bilim va malakalarni baholash agentligi",
+      "ru": "Агентство по оценке знаний и квалификаций",
+      "en": "Agency for Assessment of Knowledge and Skills"
+    },
+    "slug": "bugun-litseyimizda-quvonchli-kun-6152"
+  },
+  {
+    "id": "sport",
+    "mono": "SV",
+    "name": {
+      "uz": "O'zbekiston Respublikasi Sport vazirligi",
+      "ru": "Министерство спорта Республики Узбекистан",
+      "en": "Ministry of Sport of Uzbekistan"
+    },
+    "slug": "bizning-faxrimiz-ozbekiston-respublikasi-sport-vazirligi-tom-6248"
+  },
+  {
+    "id": "iib",
+    "mono": "IIB",
+    "name": {
+      "uz": "Samarqand viloyati Ichki ishlar boshqarmasi",
+      "ru": "Управление внутренних дел Самаркандской области",
+      "en": "Samarkand Regional Department of Internal Affairs"
+    },
+    "slug": "rahbar-va-yoshlar-uchrashuvi-6042"
+  }
+]

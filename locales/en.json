@@ -1,0 +1,635 @@
+{
+  "site": {
+    "ministry": "Ministry of Internal Affairs",
+    "name": "Samarkand Academic Lyceum",
+    "fullName": "Samarkand Academic Lyceum of the MIA",
+    "address": "15 Universitet Boulevard, Samarkand",
+    "hours": "Mon–Sat 08:00–18:00",
+    "description": "Samarkand Academic Lyceum of the Ministry of Internal Affairs — discipline, deep knowledge and loyalty to the Motherland. Admission, study tracks, news and contacts."
+  },
+  "a11y": {
+    "skip": "Skip to main content",
+    "mode": "Low-vision version",
+    "panelTitle": "Accessibility",
+    "fontDec": "Decrease font size",
+    "fontInc": "Increase font size",
+    "fontSize": "Font size",
+    "contrast": "High contrast",
+    "gray": "Grayscale",
+    "noimg": "Hide images",
+    "reset": "Reset settings",
+    "close": "Close",
+    "language": "Language"
+  },
+  "topbar": {
+    "hotline": "Hotline",
+    "email": "Email",
+    "hours": "Working hours"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "Lyceum",
+    "education": "Education",
+    "admission": "Admission",
+    "staff": "Staff",
+    "news": "News",
+    "contact": "Contact",
+    "gallery": "Gallery",
+    "library": "Library",
+    "apply": "Apply now",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "main": "Main menu",
+    "documents": "Documents"
+  },
+  "footer": {
+    "sections": "Sections",
+    "contact": "Contact",
+    "social": "Social media",
+    "telegram": "Telegram channel",
+    "ministrySite": "MIA official website",
+    "rights": "All rights reserved.",
+    "sitemap": "Sitemap",
+    "typoHint": "Select a typo and press Ctrl+Enter",
+    "about": "A state academic lyceum within the Ministry of Internal Affairs. Cadets combine general education with military and physical training."
+  },
+  "home": {
+    "seoTitle": "Home",
+    "hero": {
+      "kicker": "Since 2004",
+      "title1": "Discipline. Knowledge.",
+      "title2": "Loyalty to the Motherland.",
+      "desc": "We raise knowledgeable, physically strong and responsible young people for law enforcement.",
+      "btnAdmission": "Admission rules",
+      "btnVideo": "Video tour",
+      "cardKicker": "Admission 2027",
+      "cardDates": "June 1 — July 15",
+      "cardSteps": "Application → Medical check → Fitness → Test",
+      "imgAlt": "Lyceum cadets standing in formation",
+      "videoTitle": "Video tour of the lyceum"
+    },
+    "stats": {
+      "label": "Lyceum in numbers",
+      "cadets": "cadets",
+      "teachers": "teachers and coaches",
+      "university": "of graduates entered university",
+      "olympiad": "olympiad winners"
+    }
+  },
+  "news": {
+    "kicker": "Press office",
+    "title": "News",
+    "seoDesc": "News of the Samarkand Academic Lyceum of the MIA: events, sport, education and announcements.",
+    "filter": "Filter by category",
+    "cats": {
+      "all": "All",
+      "events": "Events",
+      "sport": "Sport",
+      "edu": "Education",
+      "notice": "Announcements"
+    },
+    "all": "All news",
+    "views": "{n} views",
+    "readMore": "Read more",
+    "tgView": "View on Telegram",
+    "back": "Back to news",
+    "related": "More news",
+    "empty": "No news found.",
+    "search": "Search news",
+    "loadMore": "Show more",
+    "photos": "Photo report",
+    "share": "Share",
+    "copied": "Link copied",
+    "copyLink": "Copy link",
+    "notFound": "News not found",
+    "source": "Source"
+  },
+  "staff": {
+    "kicker": "Team",
+    "title": "Our staff",
+    "seoDesc": "Lyceum leadership, teachers and coaches — name, position, experience and office days.",
+    "tabs": "Departments",
+    "depts": {
+      "Rahbariyat": "Leadership",
+      "Pedagoglar": "Teachers",
+      "Murabbiylar": "Coaches"
+    },
+    "exp": "{n} years of experience",
+    "expLabel": "experience",
+    "days": "office days",
+    "book": "Book an appointment",
+    "search": "Search by name or position",
+    "empty": "Nobody found.",
+    "all": "All staff",
+    "years": "years",
+    "profile": "Staff profile",
+    "view": "View profile"
+  },
+  "pride": {
+    "kicker": "Our pride",
+    "title": "Graduates and winners",
+    "prev": "Previous",
+    "next": "Next",
+    "ach": "Achievements",
+    "choose": "Choose a graduate"
+  },
+  "about": {
+    "seoTitle": "About the lyceum",
+    "kicker": "About",
+    "title": "History, mission and structure",
+    "lead": "The lyceum is a state academic lyceum within the Ministry of Internal Affairs and the first stage of preparing talented young people for law enforcement.",
+    "historyTitle": "History",
+    "history": [
+      {
+        "year": "2004",
+        "text": "The lyceum was founded in Samarkand and admitted its first cadets."
+      },
+      {
+        "year": "2010",
+        "text": "The academic building and dormitory were renovated; a sports complex opened."
+      },
+      {
+        "year": "2017",
+        "text": "Modern computer classes and language labs were launched."
+      },
+      {
+        "year": "2023",
+        "text": "The lyceum museum and a military-patriotic centre opened."
+      },
+      {
+        "year": "2026",
+        "text": "94% of graduates entered higher education institutions."
+      }
+    ],
+    "missionTitle": "Mission and goals",
+    "mission": [
+      {
+        "title": "Deep knowledge",
+        "text": "Advanced general education and preparation for university."
+      },
+      {
+        "title": "Discipline",
+        "text": "Building self-management through daily routine, drill and responsibility."
+      },
+      {
+        "title": "Physical fitness",
+        "text": "Daily sports, martial arts and competitions."
+      },
+      {
+        "title": "Patriotism",
+        "text": "Upbringing in the spirit of national values, respect for the law and loyalty to the Motherland."
+      }
+    ],
+    "leadersTitle": "Leadership",
+    "structureTitle": "Structure",
+    "structure": [
+      {
+        "title": "Academic department",
+        "text": "Timetable, curricula and assessment."
+      },
+      {
+        "title": "Department of educational work",
+        "text": "Cultural events, clubs and work with cadets."
+      },
+      {
+        "title": "Physical training department",
+        "text": "Sport, drill and martial arts."
+      },
+      {
+        "title": "Courses (platoons)",
+        "text": "Each platoon has a course commander and a tutor."
+      },
+      {
+        "title": "Medical unit",
+        "text": "Cadets' health and prevention."
+      },
+      {
+        "title": "Information resource centre",
+        "text": "Library, e-resources and reading room."
+      }
+    ]
+  },
+  "education": {
+    "seoTitle": "Education",
+    "kicker": "Education",
+    "title": "Tracks, subjects and timetable",
+    "lead": "The programme lasts 2 years. General subjects are taught at an advanced level under the state standard, alongside military and physical training.",
+    "tracksTitle": "Tracks",
+    "tracks": [
+      {
+        "title": "Social sciences and humanities",
+        "text": "In-depth history, law basics, native language and literature, foreign languages.",
+        "subjects": "History · Law · Native language · English"
+      },
+      {
+        "title": "Exact sciences",
+        "text": "Extended programme in mathematics, physics and computer science.",
+        "subjects": "Mathematics · Physics · Computer science · English"
+      }
+    ],
+    "subjectsTitle": "Subjects",
+    "subjects": [
+      "Native language and literature",
+      "Mathematics",
+      "History",
+      "Law basics",
+      "English",
+      "Russian",
+      "Physics",
+      "Computer science",
+      "Chemistry",
+      "Biology",
+      "Geography",
+      "Physical education",
+      "Drill training",
+      "Pre-conscription military training"
+    ],
+    "hours": "h/week",
+    "scheduleTitle": "Timetable",
+    "scheduleNote": "Sample: 1st year, weekly timetable",
+    "time": "Time",
+    "daysShort": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "dayRoutineTitle": "Daily routine",
+    "routine": [
+      {
+        "time": "06:00",
+        "text": "Wake-up, morning exercise"
+      },
+      {
+        "time": "07:30",
+        "text": "Breakfast, inspection"
+      },
+      {
+        "time": "08:30",
+        "text": "Classes (periods 1–4)"
+      },
+      {
+        "time": "13:30",
+        "text": "Lunch, rest"
+      },
+      {
+        "time": "15:00",
+        "text": "Sport and drill"
+      },
+      {
+        "time": "17:00",
+        "text": "Self-study"
+      },
+      {
+        "time": "22:00",
+        "text": "Lights out"
+      }
+    ]
+  },
+  "admission": {
+    "seoTitle": "Admission",
+    "kicker": "Admission 2027",
+    "title": "Admission rules",
+    "lead": "The lyceum admits 9th-grade graduates of general secondary schools. Documents are accepted from June 1 to July 15.",
+    "docsTitle": "Required documents",
+    "docs": [
+      "Application addressed to the lyceum director",
+      "Birth certificate (copy)",
+      "General secondary education certificate",
+      "Six 3×4 photos",
+      "Medical certificate (form 086)",
+      "Certificate of residence and character reference",
+      "Copies of parents' passports"
+    ],
+    "stepsTitle": "Admission stages",
+    "steps": [
+      {
+        "title": "Application",
+        "date": "June 1 — July 15",
+        "text": "Documents are submitted in person to the admissions committee."
+      },
+      {
+        "title": "Medical check",
+        "date": "July",
+        "text": "A military medical board checks the applicant's health."
+      },
+      {
+        "title": "Fitness test",
+        "date": "late July",
+        "text": "Running, pull-ups and other standards."
+      },
+      {
+        "title": "Test",
+        "date": "early August",
+        "text": "Test in native language, mathematics and history."
+      }
+    ],
+    "stepOf": "Stage {n}",
+    "faqTitle": "FAQ",
+    "faq": [
+      {
+        "q": "Are girls admitted?",
+        "a": "Admission rules are set annually by the Ministry of Internal Affairs. Please contact the admissions committee for exact information."
+      },
+      {
+        "q": "Is tuition paid?",
+        "a": "No. Education, meals, uniform and dormitory are provided by the state."
+      },
+      {
+        "q": "Which subjects are tested?",
+        "a": "Native language, mathematics and history of Uzbekistan."
+      },
+      {
+        "q": "Can applicants from other regions apply?",
+        "a": "Yes, cadets are provided with a dormitory."
+      },
+      {
+        "q": "Where can graduates continue their studies?",
+        "a": "Graduates may apply to the MIA Academy and other universities on preferential terms."
+      }
+    ],
+    "resultsTitle": "Results",
+    "resultsLead": "Admission figures for recent years",
+    "year": "Year",
+    "applicants": "Applications",
+    "admitted": "Admitted",
+    "ratio": "Competition",
+    "cta": "Have a question?",
+    "ctaText": "Contact the admissions committee or leave a message.",
+    "ctaBtn": "Send a message"
+  },
+  "gallery": {
+    "seoTitle": "Gallery",
+    "kicker": "Photo gallery",
+    "title": "Moments of lyceum life",
+    "lead": "Photos are taken from the lyceum's official Telegram channel.",
+    "open": "Enlarge photo",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "counter": "{i} / {n}",
+    "toNews": "Read the story",
+    "empty": "No photos found."
+  },
+  "library": {
+    "seoTitle": "Library",
+    "kicker": "Information resource centre",
+    "title": "Library",
+    "lead": "Textbooks, legal documents and open e-resources.",
+    "search": "Book, author or resource",
+    "cats": {
+      "all": "All",
+      "law": "Legal documents",
+      "edu": "E-learning",
+      "lib": "E-libraries",
+      "lang": "Languages"
+    },
+    "open": "Open",
+    "empty": "Nothing found.",
+    "hoursTitle": "Opening hours",
+    "hours": "Mon–Fri 09:00–19:00, Sat 09:00–14:00",
+    "fund": "Book collection",
+    "fundValue": "18,000+ copies",
+    "seats": "Reading room",
+    "seatsValue": "60 seats"
+  },
+  "contact": {
+    "seoTitle": "Contact",
+    "kicker": "Contact",
+    "title": "Get in touch",
+    "lead": "Send us a question, suggestion or request — we reply within 3 working days.",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Working hours",
+    "mapTitle": "Lyceum on the map",
+    "openMap": "Open in maps",
+    "form": {
+      "title": "Send a request",
+      "name": "Full name",
+      "phone": "Phone number",
+      "email": "Email (optional)",
+      "topic": "Topic",
+      "topics": {
+        "admission": "Admission",
+        "education": "Education",
+        "appointment": "Appointment",
+        "other": "Other"
+      },
+      "staff": "Staff member",
+      "message": "Message",
+      "agree": "I agree to the processing of my personal data",
+      "send": "Send",
+      "sending": "Sending…",
+      "success": "Thank you! Your request was received. Number: {id}",
+      "error": "Failed to send. Please try again.",
+      "errors": {
+        "required": "This field is required",
+        "name": "Name must contain at least 3 letters",
+        "phone": "Use the format +998 XX XXX-XX-XX",
+        "email": "Invalid email",
+        "message": "Message must be at least 10 characters",
+        "agree": "Consent is required"
+      }
+    }
+  },
+  "typo": {
+    "title": "Report a typo",
+    "selected": "Selected text",
+    "comment": "Comment (optional)",
+    "send": "Send",
+    "cancel": "Cancel",
+    "thanks": "Thank you! Your report was sent to the editors.",
+    "error": "Could not send, please try again.",
+    "hint": "First select the text with the typo on the page."
+  },
+  "sitemap": {
+    "seoTitle": "Sitemap",
+    "title": "Sitemap"
+  },
+  "error": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has been moved.",
+    "home": "Back to home"
+  },
+  "common": {
+    "close": "Close",
+    "more": "More",
+    "loading": "Loading…",
+    "play": "Play",
+    "pause": "Pause",
+    "toTop": "Back to top"
+  },
+  "audience": {
+    "label": "Quick links",
+    "applicants": "Applicants",
+    "cadets": "Cadets",
+    "parents": "Parents"
+  },
+  "theme": {
+    "toggle": "Light/dark mode",
+    "light": "Light mode",
+    "dark": "Dark mode"
+  },
+  "search": {
+    "open": "Search the site",
+    "short": "Search",
+    "title": "Site search",
+    "placeholder": "Page, news, document or staff…",
+    "hint": "For example: admission, constitution, olympiad",
+    "empty": "Nothing found for “{q}”",
+    "nav": "select",
+    "go": "open",
+    "groups": {
+      "pages": "Pages",
+      "news": "News",
+      "staff": "Staff",
+      "documents": "Documents",
+      "library": "Library"
+    }
+  },
+  "menu": {
+    "goto": "Go to {s}",
+    "col": {
+      "lyceum": "About the lyceum",
+      "activity": "Activity",
+      "study": "Studies",
+      "resources": "Resources",
+      "applicants": "Applicants",
+      "apply": "Application and results",
+      "departments": "Departments",
+      "news": "News",
+      "media": "Media"
+    },
+    "history": "History",
+    "mission": "Mission and goals",
+    "leaders": "Leadership",
+    "structure": "Structure",
+    "pride": "Graduates and winners",
+    "partners": "Partners",
+    "tracks": "Tracks",
+    "subjects": "Subjects",
+    "schedule": "Timetable",
+    "routine": "Daily routine",
+    "eresources": "E-resources",
+    "legal": "Legal documents",
+    "rules": "Admission rules",
+    "steps": "Admission stages",
+    "reqdocs": "Required documents",
+    "faq": "FAQ",
+    "application": "Application template",
+    "results": "Admission results",
+    "ask": "Ask a question"
+  },
+  "aw": {
+    "label": "Admission campaign",
+    "kicker": "Admission {y}",
+    "sub": "For 9th-grade graduates · 2-year programme",
+    "days": "days",
+    "hours": "hrs",
+    "minutes": "min",
+    "seconds": "sec",
+    "status": {
+      "upcoming": "Coming soon",
+      "open": "Applications open",
+      "review": "Selection stage",
+      "closed": "Admission closed"
+    },
+    "until": {
+      "upcoming": "Until applications open",
+      "open": "Until applications close",
+      "review": "Until selection ends",
+      "closed": "Next admission will be announced"
+    },
+    "steps": {
+      "apply": "Apply",
+      "medical": "Medical",
+      "fitness": "Fitness",
+      "test": "Test"
+    },
+    "seats": "places",
+    "competition": "competition ({y})",
+    "freeLabel": "tuition",
+    "free": "Free",
+    "application": "Application form",
+    "more": "Details"
+  },
+  "documents": {
+    "seoTitle": "Documents",
+    "kicker": "Regulations",
+    "title": "Documents",
+    "lead": "Laws governing the lyceum, internal documents and templates for applicants.",
+    "categories": "Categories",
+    "cats": {
+      "all": "All",
+      "law": "Legislation",
+      "internal": "Lyceum documents",
+      "form": "Templates and forms"
+    },
+    "search": "Search by document title or number",
+    "open": "Open on lex.uz",
+    "request": "Send a request",
+    "fill": "Fill in",
+    "view": "Open",
+    "empty": "No documents found.",
+    "note": "Legal acts open from the National Database of Legislation (lex.uz) — always in the current version.",
+    "requestText": "Hello. I would like to request access to the document “{doc}”.",
+    "download": "Download"
+  },
+  "form": {
+    "seoTitle": "Application template",
+    "title": "Admission application",
+    "lead": "Fill in the application here and print it, or print the blank form and fill it in by hand.",
+    "print": "Print / PDF",
+    "privacy": "The data you enter stays in your browser and is not sent anywhere.",
+    "to1": "To the Director of the Samarkand Academic Lyceum",
+    "to2": "of the Ministry of Internal Affairs",
+    "from": "from",
+    "fio": "surname, first name, patronymic",
+    "heading": "Application",
+    "body": "I hereby request to be admitted to the selection tests for enrolment at the Samarkand Academic Lyceum of the Ministry of Internal Affairs. I have read the lyceum charter and code of conduct.",
+    "birth": "Date of birth",
+    "school": "School graduated",
+    "address": "Permanent address",
+    "phone": "Phone number",
+    "parent": "Parent (guardian) full name",
+    "track": "Chosen track",
+    "track1": "Social sciences and humanities",
+    "track2": "Exact sciences",
+    "attachments": "Attached documents",
+    "date": "Date",
+    "sign": "Signature"
+  },
+  "ticker": {
+    "label": "Latest achievements",
+    "title": "Achievements"
+  },
+  "day": {
+    "kicker": "A cadet's day",
+    "title": "A day at the lyceum",
+    "now": "Now in Samarkand: {time}",
+    "nowBadge": "Now",
+    "desc": [
+      "The day starts with exercise and a run in the fresh air.",
+      "After breakfast the platoons line up for inspection — discipline starts here.",
+      "Four double periods: advanced curriculum, small groups, experienced teachers.",
+      "Lunch and a short rest to recharge.",
+      "Sport, drill and martial arts under coaches' supervision.",
+      "Supervised self-study, clubs and olympiad preparation.",
+      "A strict routine — healthy sleep and preparation for tomorrow."
+    ]
+  },
+  "partners": {
+    "kicker": "Cooperation",
+    "title": "Partner organisations",
+    "lead": "The lyceum runs joint events with universities, information-library centres and state organisations.",
+    "story": "About the partnership"
+  },
+  "live": {
+    "news": "New story",
+    "notice": "New announcement"
+  }
+}

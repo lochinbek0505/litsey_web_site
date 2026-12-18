@@ -1,0 +1,14 @@
+[
+  { "id": 1, "cat": "law", "title": "O'zbekiston Respublikasi Konstitutsiyasi", "author": "Lex.uz", "url": "https://lex.uz/docs/6445145" },
+  { "id": 2, "cat": "law", "title": "\"Ta'lim to'g'risida\"gi Qonun", "author": "Lex.uz", "url": "https://lex.uz/docs/5013007" },
+  { "id": 3, "cat": "law", "title": "Qonunchilik ma'lumotlari milliy bazasi", "author": "Lex.uz", "url": "https://lex.uz" },
+  { "id": 4, "cat": "lib", "title": "Alisher Navoiy nomidagi O'zbekiston Milliy kutubxonasi", "author": "natlib.uz", "url": "https://natlib.uz" },
+  { "id": 5, "cat": "lib", "title": "ZiyoNET axborot-ta'lim tarmog'i", "author": "ziyonet.uz", "url": "https://ziyonet.uz" },
+  { "id": 6, "cat": "lib", "title": "Ziyouz — o'zbek adabiyoti kutubxonasi", "author": "ziyouz.com", "url": "https://www.ziyouz.com" },
+  { "id": 7, "cat": "edu", "title": "Khan Academy — matematika va fanlar", "author": "khanacademy.org", "url": "https://www.khanacademy.org" },
+  { "id": 8, "cat": "edu", "title": "Bilim va malakalarni baholash agentligi", "author": "uzbmb.uz", "url": "https://uzbmb.uz" },
+  { "id": 9, "cat": "edu", "title": "Ochiq onlayn kurslar", "author": "coursera.org", "url": "https://www.coursera.org" },
+  { "id": 10, "cat": "lang", "title": "British Council — LearnEnglish Teens", "author": "britishcouncil.org", "url": "https://learnenglishteens.britishcouncil.org" },
+  { "id": 11, "cat": "lang", "title": "Cambridge Dictionary", "author": "cambridge.org", "url": "https://dictionary.cambridge.org" },
+  { "id": 12, "cat": "lang", "title": "Gramota.ru — rus tili ma'lumotnomasi", "author": "gramota.ru", "url": "https://gramota.ru" }
+]

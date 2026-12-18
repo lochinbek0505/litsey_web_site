@@ -1,0 +1,635 @@
+{
+  "site": {
+    "ministry": "Ichki ishlar vazirligi",
+    "name": "Samarqand akademik litseyi",
+    "fullName": "IIV Samarqand akademik litseyi",
+    "address": "Universitet xiyoboni, 15-uy, Samarqand sh.",
+    "hours": "Du–Sha 08:00–18:00",
+    "description": "Ichki ishlar vazirligi Samarqand akademik litseyi — intizom, chuqur bilim va Vatanga sadoqat ruhida tarbiya. Qabul, ta'lim yo'nalishlari, yangiliklar va aloqa."
+  },
+  "a11y": {
+    "skip": "Asosiy mazmunga o'tish",
+    "mode": "Ko'zi ojizlar uchun",
+    "panelTitle": "Maxsus imkoniyatlar",
+    "fontDec": "Shriftni kichraytirish",
+    "fontInc": "Shriftni kattalashtirish",
+    "fontSize": "Shrift o'lchami",
+    "contrast": "Yuqori kontrast",
+    "gray": "Oq-qora rejim",
+    "noimg": "Rasmlarni yashirish",
+    "reset": "Asl holatga qaytarish",
+    "close": "Yopish",
+    "language": "Til"
+  },
+  "topbar": {
+    "hotline": "Ishonch telefoni",
+    "email": "Elektron pochta",
+    "hours": "Ish vaqti"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "about": "Litsey",
+    "education": "Ta'lim",
+    "admission": "Qabul",
+    "staff": "Xodimlar",
+    "news": "Yangiliklar",
+    "contact": "Aloqa",
+    "gallery": "Galereya",
+    "library": "Kutubxona",
+    "apply": "Hujjat topshirish",
+    "menu": "Menyu",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "main": "Asosiy menyu",
+    "documents": "Hujjatlar"
+  },
+  "footer": {
+    "sections": "Bo'limlar",
+    "contact": "Aloqa",
+    "social": "Ijtimoiy tarmoqlar",
+    "telegram": "Telegram kanal",
+    "ministrySite": "IIV rasmiy sayti",
+    "rights": "Barcha huquqlar himoyalangan.",
+    "sitemap": "Sayt xaritasi",
+    "typoHint": "Xatoni belgilab Ctrl+Enter bosing",
+    "about": "Ichki ishlar vazirligi tizimidagi davlat akademik litseyi. Kursantlar umumta'lim fanlari bilan birga harbiy-jismoniy tayyorgarlikdan o'tadi."
+  },
+  "home": {
+    "seoTitle": "Bosh sahifa",
+    "hero": {
+      "kicker": "2004-yildan buyon",
+      "title1": "Intizom. Bilim.",
+      "title2": "Vatanga sadoqat.",
+      "desc": "Huquqni muhofaza qilish organlari uchun bilimli, jismonan baquvvat va mas'uliyatli yoshlarni tarbiyalaymiz.",
+      "btnAdmission": "Qabul shartlari",
+      "btnVideo": "Video sayohat",
+      "cardKicker": "Qabul 2027",
+      "cardDates": "1-iyun — 15-iyul",
+      "cardSteps": "Ariza → Tibbiy ko'rik → Sinov → Test",
+      "imgAlt": "Litsey kursantlari saf tortgan holda",
+      "videoTitle": "Litsey bo'ylab video sayohat"
+    },
+    "stats": {
+      "label": "Litsey raqamlarda",
+      "cadets": "kursant-o'quvchilar",
+      "teachers": "pedagog va murabbiylar",
+      "university": "bitiruvchilar OTMga kirgan",
+      "olympiad": "olimpiada g'oliblari"
+    }
+  },
+  "news": {
+    "kicker": "Matbuot xizmati",
+    "title": "Yangiliklar",
+    "seoDesc": "IIV Samarqand akademik litseyi yangiliklari: tadbirlar, sport, ta'lim va e'lonlar.",
+    "filter": "Kategoriya bo'yicha saralash",
+    "cats": {
+      "all": "Barchasi",
+      "events": "Tadbirlar",
+      "sport": "Sport",
+      "edu": "Ta'lim",
+      "notice": "E'lonlar"
+    },
+    "all": "Barcha yangiliklar",
+    "views": "{n} ko'rish",
+    "readMore": "Batafsil",
+    "tgView": "Telegram'da ko'rish",
+    "back": "Yangiliklarga qaytish",
+    "related": "Boshqa yangiliklar",
+    "empty": "Bu bo'yicha yangilik topilmadi.",
+    "search": "Yangiliklardan qidirish",
+    "loadMore": "Yana ko'rsatish",
+    "photos": "Fotolavha",
+    "share": "Ulashish",
+    "copied": "Havola nusxalandi",
+    "copyLink": "Havolani nusxalash",
+    "notFound": "Yangilik topilmadi",
+    "source": "Manba"
+  },
+  "staff": {
+    "kicker": "Jamoa",
+    "title": "Xodimlar tarkibi",
+    "seoDesc": "Litsey rahbariyati, pedagoglar va murabbiylar — ism, lavozim, tajriba va qabul kunlari.",
+    "tabs": "Bo'limlar",
+    "depts": {
+      "Rahbariyat": "Rahbariyat",
+      "Pedagoglar": "Pedagoglar",
+      "Murabbiylar": "Murabbiylar"
+    },
+    "exp": "{n} yil tajriba",
+    "expLabel": "ish tajribasi",
+    "days": "qabul kunlari",
+    "book": "Qabulga yozilish",
+    "search": "Ism yoki lavozim bo'yicha qidirish",
+    "empty": "Hech kim topilmadi.",
+    "all": "Barcha xodimlar",
+    "years": "yil",
+    "profile": "Xodim profili",
+    "view": "Profilni ko'rish"
+  },
+  "pride": {
+    "kicker": "Faxrimiz",
+    "title": "Bitiruvchilar va g'oliblar",
+    "prev": "Oldingi",
+    "next": "Keyingi",
+    "ach": "Yutuqlari",
+    "choose": "Bitiruvchini tanlash"
+  },
+  "about": {
+    "seoTitle": "Litsey haqida",
+    "kicker": "Litsey haqida",
+    "title": "Tarix, maqsad va tuzilma",
+    "lead": "Litsey Ichki ishlar vazirligi tizimida faoliyat yurituvchi davlat akademik litseyi bo'lib, iqtidorli yoshlarni huquqni muhofaza qilish organlari uchun tayyorlashning birinchi bosqichi hisoblanadi.",
+    "historyTitle": "Tarix",
+    "history": [
+      {
+        "year": "2004",
+        "text": "Litsey Samarqand shahrida tashkil etildi, birinchi kursantlar qabul qilindi."
+      },
+      {
+        "year": "2010",
+        "text": "O'quv binosi va yotoqxona mukammal ta'mirlandi, sport majmuasi foydalanishga topshirildi."
+      },
+      {
+        "year": "2017",
+        "text": "Zamonaviy kompyuter sinflari va lingafon xonalari ishga tushirildi."
+      },
+      {
+        "year": "2023",
+        "text": "Litsey muzeyi va harbiy-vatanparvarlik markazi ochildi."
+      },
+      {
+        "year": "2026",
+        "text": "Bitiruvchilarning 94 foizi oliy ta'lim muassasalariga o'qishga kirdi."
+      }
+    ],
+    "missionTitle": "Maqsad va vazifalar",
+    "mission": [
+      {
+        "title": "Chuqur bilim",
+        "text": "Umumta'lim fanlarini chuqurlashtirilgan dastur asosida o'qitish va OTMga tayyorlash."
+      },
+      {
+        "title": "Intizom",
+        "text": "Kun tartibi, saf mashg'ulotlari va mas'uliyat orqali o'z-o'zini boshqarishni tarbiyalash."
+      },
+      {
+        "title": "Jismoniy chiniqish",
+        "text": "Har kuni sport mashg'ulotlari, jang san'atlari va musobaqalar."
+      },
+      {
+        "title": "Vatanparvarlik",
+        "text": "Milliy qadriyatlar, qonunga hurmat va Vatanga sadoqat ruhida tarbiya."
+      }
+    ],
+    "leadersTitle": "Rahbariyat",
+    "structureTitle": "Tuzilma",
+    "structure": [
+      {
+        "title": "O'quv bo'limi",
+        "text": "Dars jadvali, o'quv rejalari va baholash tizimi."
+      },
+      {
+        "title": "Tarbiyaviy ishlar bo'limi",
+        "text": "Ma'naviy-ma'rifiy tadbirlar, to'garaklar va kursantlar bilan ishlash."
+      },
+      {
+        "title": "Jismoniy tayyorgarlik kafedrasi",
+        "text": "Sport, saf va jang san'atlari mashg'ulotlari."
+      },
+      {
+        "title": "Kurslar (vzvodlar)",
+        "text": "Har bir vzvodga kurs boshlig'i va tarbiyachi biriktirilgan."
+      },
+      {
+        "title": "Tibbiyot punkti",
+        "text": "Kursantlar salomatligi va profilaktika."
+      },
+      {
+        "title": "Axborot-resurs markazi",
+        "text": "Kutubxona, elektron resurslar va o'quv zali."
+      }
+    ]
+  },
+  "education": {
+    "seoTitle": "Ta'lim",
+    "kicker": "Ta'lim",
+    "title": "Yo'nalishlar, fanlar va dars jadvali",
+    "lead": "O'qish muddati 2 yil. Davlat ta'lim standarti asosida umumta'lim fanlari chuqurlashtirilgan holda o'qitiladi, qo'shimcha ravishda harbiy-jismoniy tayyorgarlik olib boriladi.",
+    "tracksTitle": "Yo'nalishlar",
+    "tracks": [
+      {
+        "title": "Ijtimoiy-gumanitar",
+        "text": "Tarix, huquq asoslari, ona tili va adabiyot, chet tillari chuqur o'qitiladi.",
+        "subjects": "Tarix · Huquq · Ona tili · Ingliz tili"
+      },
+      {
+        "title": "Aniq fanlar",
+        "text": "Matematika, fizika va informatika bo'yicha kengaytirilgan dastur.",
+        "subjects": "Matematika · Fizika · Informatika · Ingliz tili"
+      }
+    ],
+    "subjectsTitle": "Fanlar",
+    "subjects": [
+      "Ona tili va adabiyot",
+      "Matematika",
+      "Tarix",
+      "Huquq asoslari",
+      "Ingliz tili",
+      "Rus tili",
+      "Fizika",
+      "Informatika",
+      "Kimyo",
+      "Biologiya",
+      "Geografiya",
+      "Jismoniy tarbiya",
+      "Saf tayyorgarligi",
+      "Chaqiruvgacha harbiy ta'lim"
+    ],
+    "hours": "soat/hafta",
+    "scheduleTitle": "Dars jadvali",
+    "scheduleNote": "Namuna: 1-kurs, haftalik jadval",
+    "time": "Vaqt",
+    "daysShort": [
+      "Du",
+      "Se",
+      "Cho",
+      "Pa",
+      "Ju",
+      "Sha"
+    ],
+    "dayRoutineTitle": "Kun tartibi",
+    "routine": [
+      {
+        "time": "06:00",
+        "text": "Uyg'onish, ertalabki badantarbiya"
+      },
+      {
+        "time": "07:30",
+        "text": "Nonushta, saf ko'rigi"
+      },
+      {
+        "time": "08:30",
+        "text": "Darslar (1–4 para)"
+      },
+      {
+        "time": "13:30",
+        "text": "Tushlik, dam olish"
+      },
+      {
+        "time": "15:00",
+        "text": "Sport va saf mashg'ulotlari"
+      },
+      {
+        "time": "17:00",
+        "text": "Mustaqil tayyorgarlik"
+      },
+      {
+        "time": "22:00",
+        "text": "Yotish"
+      }
+    ]
+  },
+  "admission": {
+    "seoTitle": "Qabul",
+    "kicker": "Qabul 2027",
+    "title": "Qabul shartlari",
+    "lead": "Litseyga umumiy o'rta ta'lim maktablarining 9-sinf bitiruvchilari qabul qilinadi. Hujjatlar 1-iyundan 15-iyulgacha qabul qilinadi.",
+    "docsTitle": "Kerakli hujjatlar",
+    "docs": [
+      "Litsey direktori nomiga ariza",
+      "Tug'ilganlik haqida guvohnoma (nusxa)",
+      "Umumiy o'rta ta'lim haqida hujjat (ma'lumotnoma)",
+      "3×4 hajmdagi 6 dona fotosurat",
+      "Tibbiy ma'lumotnoma (086-shakl)",
+      "Yashash joyidan ma'lumotnoma va tavsifnoma",
+      "Ota-onaning pasport nusxalari"
+    ],
+    "stepsTitle": "Qabul bosqichlari",
+    "steps": [
+      {
+        "title": "Ariza",
+        "date": "1-iyun — 15-iyul",
+        "text": "Hujjatlar litsey qabul komissiyasiga shaxsan topshiriladi."
+      },
+      {
+        "title": "Tibbiy ko'rik",
+        "date": "iyul",
+        "text": "Harbiy-vrachlik komissiyasi salomatlik holatini tekshiradi."
+      },
+      {
+        "title": "Jismoniy sinov",
+        "date": "iyul oxiri",
+        "text": "Yugurish, tortilish va boshqa me'yorlar topshiriladi."
+      },
+      {
+        "title": "Test",
+        "date": "avgust boshi",
+        "text": "Ona tili, matematika va tarix fanlaridan test sinovi."
+      }
+    ],
+    "stepOf": "{n}-bosqich",
+    "faqTitle": "Ko'p beriladigan savollar",
+    "faq": [
+      {
+        "q": "Qizlar qabul qilinadimi?",
+        "a": "Qabul tartibi har yili Ichki ishlar vazirligi tomonidan belgilanadi. Aniq ma'lumotni qabul komissiyasidan olishingiz mumkin."
+      },
+      {
+        "q": "O'qish pullikmi?",
+        "a": "Yo'q. Ta'lim, ovqatlanish, forma va yotoqxona davlat hisobidan ta'minlanadi."
+      },
+      {
+        "q": "Test qaysi fanlardan olinadi?",
+        "a": "Ona tili, matematika va O'zbekiston tarixi fanlaridan."
+      },
+      {
+        "q": "Boshqa viloyatdan kelganlar qabul qilinadimi?",
+        "a": "Ha, litsey kursantlari yotoqxona bilan ta'minlanadi."
+      },
+      {
+        "q": "Bitirgandan keyin qayerda o'qish mumkin?",
+        "a": "Bitiruvchilar IIV Akademiyasi va boshqa oliy ta'lim muassasalariga imtiyozli tartibda hujjat topshirishi mumkin."
+      }
+    ],
+    "resultsTitle": "Natijalar",
+    "resultsLead": "So'nggi yillardagi qabul ko'rsatkichlari",
+    "year": "Yil",
+    "applicants": "Arizalar",
+    "admitted": "Qabul qilindi",
+    "ratio": "Tanlov",
+    "cta": "Savolingiz bormi?",
+    "ctaText": "Qabul komissiyasi bilan bog'laning yoki xabar qoldiring.",
+    "ctaBtn": "Xabar yuborish"
+  },
+  "gallery": {
+    "seoTitle": "Galereya",
+    "kicker": "Fotogalereya",
+    "title": "Litsey hayotidan lavhalar",
+    "lead": "Rasmlar litseyning rasmiy Telegram kanalidan olingan.",
+    "open": "Rasmni kattalashtirish",
+    "close": "Yopish",
+    "prev": "Oldingi rasm",
+    "next": "Keyingi rasm",
+    "counter": "{i} / {n}",
+    "toNews": "Yangilikni o'qish",
+    "empty": "Rasmlar topilmadi."
+  },
+  "library": {
+    "seoTitle": "Kutubxona",
+    "kicker": "Axborot-resurs markazi",
+    "title": "Kutubxona",
+    "lead": "Darsliklar, me'yoriy hujjatlar va ochiq elektron resurslar.",
+    "search": "Kitob, muallif yoki resurs nomi",
+    "cats": {
+      "all": "Barchasi",
+      "law": "Me'yoriy hujjatlar",
+      "edu": "Elektron ta'lim",
+      "lib": "Elektron kutubxonalar",
+      "lang": "Tillar"
+    },
+    "open": "Ochish",
+    "empty": "Hech narsa topilmadi.",
+    "hoursTitle": "Ish vaqti",
+    "hours": "Du–Ju 09:00–19:00, Sha 09:00–14:00",
+    "fund": "Kitob fondi",
+    "fundValue": "18 000+ nusxa",
+    "seats": "O'quv zali",
+    "seatsValue": "60 o'rin"
+  },
+  "contact": {
+    "seoTitle": "Aloqa",
+    "kicker": "Aloqa",
+    "title": "Biz bilan bog'laning",
+    "lead": "Savol, taklif yoki murojaatingizni yuboring — 3 ish kuni ichida javob beramiz.",
+    "address": "Manzil",
+    "phone": "Telefon",
+    "email": "Elektron pochta",
+    "hours": "Ish vaqti",
+    "mapTitle": "Litsey xaritada",
+    "openMap": "Xaritada ochish",
+    "form": {
+      "title": "Murojaat yuborish",
+      "name": "F.I.Sh.",
+      "phone": "Telefon raqam",
+      "email": "Elektron pochta (ixtiyoriy)",
+      "topic": "Mavzu",
+      "topics": {
+        "admission": "Qabul",
+        "education": "Ta'lim",
+        "appointment": "Qabulga yozilish",
+        "other": "Boshqa"
+      },
+      "staff": "Xodim",
+      "message": "Xabar matni",
+      "agree": "Shaxsiy ma'lumotlarimni qayta ishlashga roziman",
+      "send": "Yuborish",
+      "sending": "Yuborilmoqda…",
+      "success": "Rahmat! Murojaatingiz qabul qilindi. Raqami: {id}",
+      "error": "Yuborishda xatolik. Iltimos, qayta urinib ko'ring.",
+      "errors": {
+        "required": "Ushbu maydon to'ldirilishi shart",
+        "name": "Ism kamida 3 ta harfdan iborat bo'lsin",
+        "phone": "Raqamni +998 XX XXX-XX-XX shaklida kiriting",
+        "email": "Elektron pochta noto'g'ri",
+        "message": "Xabar kamida 10 ta belgidan iborat bo'lsin",
+        "agree": "Rozilik belgilanishi shart"
+      }
+    }
+  },
+  "typo": {
+    "title": "Xato haqida xabar berish",
+    "selected": "Belgilangan matn",
+    "comment": "Izoh (ixtiyoriy)",
+    "send": "Yuborish",
+    "cancel": "Bekor qilish",
+    "thanks": "Rahmat! Xabaringiz tahririyatga yuborildi.",
+    "error": "Yuborib bo'lmadi, qayta urinib ko'ring.",
+    "hint": "Avval sahifadagi xato matnni sichqoncha bilan belgilang."
+  },
+  "sitemap": {
+    "seoTitle": "Sayt xaritasi",
+    "title": "Sayt xaritasi"
+  },
+  "error": {
+    "title": "Sahifa topilmadi",
+    "text": "Siz qidirgan sahifa mavjud emas yoki ko'chirilgan.",
+    "home": "Bosh sahifaga qaytish"
+  },
+  "common": {
+    "close": "Yopish",
+    "more": "Batafsil",
+    "loading": "Yuklanmoqda…",
+    "play": "Ijro etish",
+    "pause": "To'xtatish",
+    "toTop": "Yuqoriga qaytish"
+  },
+  "audience": {
+    "label": "Tezkor havolalar",
+    "applicants": "Abituriyentlarga",
+    "cadets": "Kursantlarga",
+    "parents": "Ota-onalarga"
+  },
+  "theme": {
+    "toggle": "Kunduzgi/tungi rejim",
+    "light": "Kunduzgi rejim",
+    "dark": "Tungi rejim"
+  },
+  "search": {
+    "open": "Saytdan qidirish",
+    "short": "Qidiruv",
+    "title": "Sayt bo'yicha qidiruv",
+    "placeholder": "Sahifa, yangilik, hujjat yoki xodim…",
+    "hint": "Masalan: qabul, konstitutsiya, olimpiada",
+    "empty": "«{q}» bo'yicha hech narsa topilmadi",
+    "nav": "tanlash",
+    "go": "o'tish",
+    "groups": {
+      "pages": "Sahifalar",
+      "news": "Yangiliklar",
+      "staff": "Xodimlar",
+      "documents": "Hujjatlar",
+      "library": "Kutubxona"
+    }
+  },
+  "menu": {
+    "goto": "{s} bo'limiga o'tish",
+    "col": {
+      "lyceum": "Litsey haqida",
+      "activity": "Faoliyat",
+      "study": "O'quv jarayoni",
+      "resources": "Resurslar",
+      "applicants": "Abituriyentlarga",
+      "apply": "Ariza va natijalar",
+      "departments": "Bo'limlar",
+      "news": "Yangiliklar",
+      "media": "Media"
+    },
+    "history": "Tarix",
+    "mission": "Maqsad va vazifalar",
+    "leaders": "Rahbariyat",
+    "structure": "Tuzilma",
+    "pride": "Bitiruvchilar va g'oliblar",
+    "partners": "Hamkorlar",
+    "tracks": "Yo'nalishlar",
+    "subjects": "Fanlar",
+    "schedule": "Dars jadvali",
+    "routine": "Kun tartibi",
+    "eresources": "Elektron resurslar",
+    "legal": "Me'yoriy hujjatlar",
+    "rules": "Qabul shartlari",
+    "steps": "Qabul bosqichlari",
+    "reqdocs": "Kerakli hujjatlar",
+    "faq": "Ko'p beriladigan savollar",
+    "application": "Ariza namunasi",
+    "results": "Qabul natijalari",
+    "ask": "Savol yuborish"
+  },
+  "aw": {
+    "label": "Qabul kampaniyasi",
+    "kicker": "Qabul {y}",
+    "sub": "9-sinf bitiruvchilari uchun · 2 yillik ta'lim",
+    "days": "kun",
+    "hours": "soat",
+    "minutes": "daqiqa",
+    "seconds": "soniya",
+    "status": {
+      "upcoming": "Tez orada",
+      "open": "Hujjat qabuli davom etmoqda",
+      "review": "Saralash bosqichi",
+      "closed": "Qabul yakunlandi"
+    },
+    "until": {
+      "upcoming": "Hujjat qabuli boshlanishiga qoldi",
+      "open": "Hujjat qabuli tugashiga qoldi",
+      "review": "Saralash yakunlanishiga qoldi",
+      "closed": "Keyingi qabul haqida e'lon qilinadi"
+    },
+    "steps": {
+      "apply": "Ariza",
+      "medical": "Tibbiy ko'rik",
+      "fitness": "Sinov",
+      "test": "Test"
+    },
+    "seats": "o'rin",
+    "competition": "tanlov ({y})",
+    "freeLabel": "ta'lim",
+    "free": "Bepul",
+    "application": "Ariza namunasi",
+    "more": "Batafsil"
+  },
+  "documents": {
+    "seoTitle": "Hujjatlar",
+    "kicker": "Me'yoriy baza",
+    "title": "Hujjatlar",
+    "lead": "Litsey faoliyatini tartibga soluvchi qonunlar, ichki hujjatlar va abituriyentlar uchun namunalar.",
+    "categories": "Toifalar",
+    "cats": {
+      "all": "Barchasi",
+      "law": "Qonunchilik",
+      "internal": "Litsey hujjatlari",
+      "form": "Namuna va blankalar"
+    },
+    "search": "Hujjat nomi yoki raqami bo'yicha qidirish",
+    "open": "lex.uz'da ochish",
+    "request": "So'rov yuborish",
+    "fill": "To'ldirish",
+    "view": "Ko'rish",
+    "empty": "Hujjat topilmadi.",
+    "note": "Qonun hujjatlari O'zbekiston Respublikasi Qonunchilik ma'lumotlari milliy bazasidan (lex.uz) ochiladi — har doim amaldagi tahrirda.",
+    "requestText": "Assalomu alaykum. “{doc}” hujjati bilan tanishish imkoniyatini berishingizni so'rayman.",
+    "download": "Yuklab olish"
+  },
+  "form": {
+    "seoTitle": "Ariza namunasi",
+    "title": "Qabul uchun ariza",
+    "lead": "Arizani shu yerda to'ldirib chop eting yoki bo'sh blankani chop etib qo'lda to'ldiring.",
+    "print": "Chop etish / PDF",
+    "privacy": "Kiritilgan ma'lumotlar faqat sizning brauzeringizda qoladi va hech qayerga yuborilmaydi.",
+    "to1": "Ichki ishlar vazirligi",
+    "to2": "Samarqand akademik litseyi direktoriga",
+    "from": "fuqaro",
+    "fio": "familiya, ism, otasining ismi",
+    "heading": "Ariza",
+    "body": "Meni Ichki ishlar vazirligi Samarqand akademik litseyiga o'qishga qabul qilish uchun o'tkaziladigan saralash sinovlariga qo'yishingizni so'rayman. Litsey nizomi va ichki tartib qoidalari bilan tanishdim.",
+    "birth": "Tug'ilgan sana",
+    "school": "Bitirgan maktab",
+    "address": "Doimiy yashash manzili",
+    "phone": "Telefon raqami",
+    "parent": "Ota-ona (vasiy) F.I.Sh.",
+    "track": "Tanlangan yo'nalish",
+    "track1": "Ijtimoiy-gumanitar",
+    "track2": "Aniq fanlar",
+    "attachments": "Ilova qilinadigan hujjatlar",
+    "date": "Sana",
+    "sign": "Imzo"
+  },
+  "ticker": {
+    "label": "So'nggi yutuqlar",
+    "title": "Yutuqlar"
+  },
+  "day": {
+    "kicker": "Kursant kuni",
+    "title": "Litseydagi bir kun",
+    "now": "Samarqandda hozir {time}",
+    "nowBadge": "Hozir",
+    "desc": [
+      "Kun badantarbiya va toza havoda yugurish bilan boshlanadi.",
+      "Nonushtadan so'ng vzvodlar saf ko'rigidan o'tadi — intizom shu yerdan boshlanadi.",
+      "To'rt juft dars: chuqurlashtirilgan dastur, kichik guruhlar, tajribali pedagoglar.",
+      "Tushlik va qisqa dam olish — kuchni tiklash vaqti.",
+      "Sport, saf va jang san'atlari mashg'ulotlari murabbiylar nazoratida.",
+      "Ustoz nazoratida mustaqil tayyorgarlik, to'garaklar va olimpiadaga tayyorlov.",
+      "Qat'iy kun tartibi — sog'lom uyqu va ertangi kunga tayyorgarlik."
+    ]
+  },
+  "partners": {
+    "kicker": "Hamkorlik",
+    "title": "Hamkor tashkilotlar",
+    "lead": "Litsey oliy ta'lim muassasalari, axborot-kutubxona markazlari va davlat tashkilotlari bilan qo'shma tadbirlar o'tkazadi.",
+    "story": "Hamkorlik haqida"
+  },
+  "live": {
+    "news": "Yangi yangilik",
+    "notice": "Yangi e'lon"
+  }
+}

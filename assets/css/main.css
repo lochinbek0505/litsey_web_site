@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Tungi tema (asosiy) */
+  :root,
+  .scope-dark {
+    --ink-950: 11 21 32;
+    --ink-900: 15 26 39;
+    --ink-800: 19 32 46;
+    --ink-700: 26 43 62;
+    --ink-600: 34 52 74;
+    --ink-500: 58 77 99;
+    --ink-400: 78 98 122;
+    --txt: 255 255 255;
+    --txt-100: 228 233 239;
+    --txt-200: 201 211 222;
+    --txt-300: 154 168 184;
+    --txt-400: 111 127 147;
+    --accent: 242 183 5;
+    --shadow: 0 0 0;
+    color-scheme: dark;
+  }
+  :root { --fs-scale: 1; }
+
+  /* Kunduzgi tema. ink-950 (topbar, footer, rasm ustidagi qoplama, gold ustidagi matn) to'q qoladi */
+  html[data-theme='light'] {
+    --ink-900: 244 246 249;
+    --ink-800: 255 255 255;
+    --ink-700: 238 242 246;
+    --ink-600: 223 229 236;
+    --ink-500: 197 207 218;
+    --ink-400: 138 154 173;
+    --txt: 15 26 39;
+    --txt-100: 31 45 61;
+    --txt-200: 58 77 99;
+    --txt-300: 79 96 117;
+    --txt-400: 98 113 132;
+    --accent: 138 100 0;
+    --shadow: 19 32 46;
+    color-scheme: light;
+  }
+  /* Kunduzgi temada ham to'q bo'lib qoladigan hududlar */
+  html[data-theme='light'] .scope-dark {
+    --ink-900: 15 26 39;
+    --ink-800: 19 32 46;
+    --ink-700: 26 43 62;
+    --ink-600: 34 52 74;
+    --ink-500: 58 77 99;
+    --ink-400: 78 98 122;
+    --txt: 255 255 255;
+    --txt-100: 228 233 239;
+    --txt-200: 201 211 222;
+    --txt-300: 154 168 184;
+    --txt-400: 111 127 147;
+    --accent: 242 183 5;
+    --shadow: 0 0 0;
+    color-scheme: dark;
+  }
+  html { transition: background-color .3s ease; }
+  html {
+    font-size: calc(16px * var(--fs-scale));
+    scroll-padding-top: 140px;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink-900 font-sans text-txt-100 antialiased;
+  }
+  h1, h2, h3, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+  }
+  :focus-visible {
+    outline: 3px solid theme('colors.gold.500');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    @apply bg-gold-500 text-ink-950;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-4 sm:px-8;
+  }
+  .kicker {
+    @apply text-kicker font-semibold uppercase text-accent;
+  }
+  .lift {
+    @apply transition duration-300 ease-out;
+  }
+  .lift:hover, .lift:focus-within {
+    @apply -translate-y-1 shadow-lift;
+  }
+  .zoom img {
+    @apply transition-transform duration-500 ease-out;
+  }
+  .zoom:hover img, .zoom:focus-within img {
+    transform: scale(1.05);
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .prose-dark p { @apply mb-4 leading-relaxed text-txt-200; }
+}
+
+/* ===== A11y rejimlari ===== */
+html.a11y-contrast body { background: #000; }
+html.a11y-contrast .bg-ink-950,
+html.a11y-contrast .bg-ink-900,
+html.a11y-contrast .bg-ink-800,
+html.a11y-contrast .bg-ink-700,
+html.a11y-contrast .bg-ink-600 { background-color: #000 !important; }
+html.a11y-contrast { --txt: 255 255 255; --txt-100: 255 255 255; --txt-200: 255 255 255; --txt-300: 255 255 255; --accent: 255 214 10; }
+html.a11y-contrast [class*='text-txt'] { color: #fff !important; }
+html.a11y-contrast [class*='border-ink'] { border-color: #fff !important; }
+html.a11y-contrast a:not([class*='bg-gold']) { text-decoration: underline; }
+html.a11y-gray { filter: grayscale(1); }
+html.a11y-noimg img { visibility: hidden; }
+
+/* Ctrl+Enter / modal */
+.fade-enter-active, .fade-leave-active { transition: opacity .2s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.slide-enter-active, .slide-leave-active { transition: transform .28s ease; }
+.slide-enter-from, .slide-leave-to { transform: translateX(100%); }
+
+/* ===== Animatsiyalar ===== */
+html.js-reveal [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+html.js-reveal [data-reveal='up'] { transform: translateY(28px); }
+html.js-reveal [data-reveal='left'] { transform: translateX(-36px); }
+html.js-reveal [data-reveal='right'] { transform: translateX(36px); }
+html.js-reveal [data-reveal='zoom'] { transform: scale(0.94); }
+html.js-reveal [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Tugmadagi strelka hover'da siljiydi */
+.btn-arrow svg:last-child { transition: transform 0.25s ease; }
+.btn-arrow:hover svg:last-child, .btn-arrow:focus-visible svg:last-child { transform: translateX(4px); }
+
+/* Gold CTA ustidan yaltirash */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 40%;
+  transform: skewX(-20deg) translateX(-150%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  z-index: -1;
+  animation: shine 5s ease-in-out 2s infinite;
+}
+.btn-shine:hover::after { animation-duration: 1.2s; animation-delay: 0s; }
+@keyframes shine {
+  0%, 70% { transform: skewX(-20deg) translateX(-150%); }
+  100% { transform: skewX(-20deg) translateX(520%); }
+}
+
+/* Hero rasm: sekin zoom (Ken Burns) */
+@keyframes kenburns {
+  from { transform: scale(1.12) translate3d(-1.5%, 1%, 0); }
+  to { transform: scale(1) translate3d(0, 0, 0); }
+}
+.kenburns { animation: kenburns 14s ease-out both; }
+
+/* Qabul kartasi — yengil "suzish" */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.floaty { animation: floaty 5s ease-in-out 1.6s infinite; }
+
+
+/* Slayder/avtoplay progress */
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.autoplay-bar { transform-origin: left; animation: progress 6s linear forwards; }
+.autoplay-bar.paused { animation-play-state: paused; }
+
+/* Panel almashinuvi */
+.swap-enter-active, .swap-leave-active { transition: opacity 0.35s ease, transform 0.35s ease; }
+.swap-enter-from { opacity: 0; transform: translateY(12px); }
+.swap-leave-to { opacity: 0; transform: translateY(-8px); }
+.slide-next-enter-active, .slide-next-leave-active, .slide-prev-enter-active, .slide-prev-leave-active { transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.slide-next-enter-from, .slide-prev-leave-to { opacity: 0; transform: translateX(40px); }
+.slide-next-leave-to, .slide-prev-enter-from { opacity: 0; transform: translateX(-40px); }
+.list-enter-active { transition: opacity 0.45s ease, transform 0.45s ease; transition-delay: calc(var(--i, 0) * 70ms); }
+.list-leave-active { transition: opacity 0.2s ease; position: absolute; visibility: hidden; }
+.list-enter-from { opacity: 0; transform: translateY(14px); }
+.list-leave-to { opacity: 0; }
+.list-move { transition: transform 0.4s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .floaty, .btn-shine::after, .autoplay-bar { animation: none !important; }
+}
+
+/* Sahifalar orasida o'tish */
+.page-enter-active, .page-leave-active { transition: opacity 0.25s ease, transform 0.25s ease; }
+.page-enter-from { opacity: 0; transform: translateY(10px); }
+.page-leave-to { opacity: 0; }
+
+/* ===== Admin panel ===== */
+@layer components {
+  .adm-label { @apply mb-1.5 block text-sm font-semibold text-txt-200; }
+  .adm-input {
+    @apply w-full rounded-btn border border-ink-500 bg-ink-900 px-3.5 py-2.5 text-[15px] text-txt placeholder:text-txt-400 focus:border-gold-500 focus:outline-none;
+  }
+  .adm-card { @apply rounded-card border border-ink-600 bg-ink-800; }
+  .adm-btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-btn border border-ink-500 px-4 text-sm font-semibold text-txt transition-colors hover:border-gold-500 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .adm-btn-primary { @apply border-gold-500 bg-gold-500 text-ink-950 hover:bg-[#ffc81f]; }
+  .adm-btn-danger { @apply border-[#b3261e] text-[#e5534b] hover:bg-[#b3261e] hover:text-white; }
+  .adm-th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-[.1em] text-txt-300; }
+  .adm-td { @apply border-t border-ink-600 px-4 py-3 align-middle text-[15px] text-txt-100; }
+}

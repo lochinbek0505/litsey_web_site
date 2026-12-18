@@ -1,0 +1,42 @@
+[
+  {
+    "key": "cadets",
+    "value": 1240,
+    "suffix": "",
+    "label": {
+      "uz": "kursant-o'quvchilar",
+      "ru": "курсантов",
+      "en": "cadets"
+    }
+  },
+  {
+    "key": "teachers",
+    "value": 86,
+    "suffix": "",
+    "label": {
+      "uz": "pedagog va murabbiylar",
+      "ru": "педагогов и тренеров",
+      "en": "teachers and coaches"
+    }
+  },
+  {
+    "key": "university",
+    "value": 94,
+    "suffix": "%",
+    "label": {
+      "uz": "bitiruvchilar OTMga kirgan",
+      "ru": "выпускников поступили в вузы",
+      "en": "of graduates entered university"
+    }
+  },
+  {
+    "key": "olympiad",
+    "value": 37,
+    "suffix": "",
+    "label": {
+      "uz": "olimpiada g'oliblari",
+      "ru": "победителей олимпиад",
+      "en": "olympiad winners"
+    }
+  }
+]

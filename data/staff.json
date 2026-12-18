@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1, "dept": "Rahbariyat", "name": "Rustam Karimov",
+    "rank": { "uz": "Polkovnik", "ru": "Полковник", "en": "Colonel" },
+    "role": { "uz": "Litsey boshlig'i", "ru": "Начальник лицея", "en": "Head of the lyceum" },
+    "exp": 24,
+    "days": { "uz": "Dushanba, Juma 10:00–12:00", "ru": "Понедельник, пятница 10:00–12:00", "en": "Monday, Friday 10:00–12:00" },
+    "bio": { "uz": "IIV Akademiyasi bitiruvchisi. Ichki ishlar organlarida 24 yil xizmat qilgan, 2019-yildan litseyga rahbarlik qiladi.", "ru": "Выпускник Академии МВД. 24 года службы в органах внутренних дел, руководит лицеем с 2019 года.", "en": "MIA Academy graduate with 24 years of service; has led the lyceum since 2019." }
+  },
+  {
+    "id": 2, "dept": "Rahbariyat", "name": "Dilshod Rahimov",
+    "rank": { "uz": "Podpolkovnik", "ru": "Подполковник", "en": "Lieutenant colonel" },
+    "role": { "uz": "O'quv ishlari bo'yicha o'rinbosar", "ru": "Заместитель по учебной работе", "en": "Deputy head for academic affairs" },
+    "exp": 19,
+    "days": { "uz": "Seshanba, Payshanba 14:00–16:00", "ru": "Вторник, четверг 14:00–16:00", "en": "Tuesday, Thursday 14:00–16:00" },
+    "bio": { "uz": "Pedagogika fanlari nomzodi. O'quv rejalarini takomillashtirish va OTMga tayyorlash tizimiga mas'ul.", "ru": "Кандидат педагогических наук. Отвечает за учебные планы и подготовку к вузам.", "en": "PhD in pedagogy; responsible for curricula and university preparation." }
+  },
+  {
+    "id": 3, "dept": "Rahbariyat", "name": "Shoxrux Toshpo'latov",
+    "rank": { "uz": "Mayor", "ru": "Майор", "en": "Major" },
+    "role": { "uz": "Tarbiyaviy ishlar bo'yicha o'rinbosar", "ru": "Заместитель по воспитательной работе", "en": "Deputy head for educational work" },
+    "exp": 15,
+    "days": { "uz": "Chorshanba 10:00–13:00", "ru": "Среда 10:00–13:00", "en": "Wednesday 10:00–13:00" },
+    "bio": { "uz": "Ma'naviy-ma'rifiy tadbirlar, to'garaklar va kursantlar kengashi faoliyatini muvofiqlashtiradi.", "ru": "Координирует воспитательные мероприятия, кружки и совет курсантов.", "en": "Coordinates cultural events, clubs and the cadet council." }
+  },
+  {
+    "id": 4, "dept": "Pedagoglar", "name": "Nilufar Abdullayeva",
+    "rank": { "uz": "Oliy toifali o'qituvchi", "ru": "Учитель высшей категории", "en": "Senior-category teacher" },
+    "role": { "uz": "Matematika o'qituvchisi", "ru": "Учитель математики", "en": "Mathematics teacher" },
+    "exp": 17,
+    "days": { "uz": "Seshanba 15:00–17:00", "ru": "Вторник 15:00–17:00", "en": "Tuesday 15:00–17:00" },
+    "bio": { "uz": "Respublika fan olimpiadasi g'oliblarining ustozi. Kursantlarni DTM testlariga tayyorlaydi.", "ru": "Наставник победителей республиканских олимпиад. Готовит курсантов к вступительным тестам.", "en": "Mentor of national olympiad winners; prepares cadets for university entrance tests." }
+  },
+  {
+    "id": 5, "dept": "Pedagoglar", "name": "Jasur Ergashev",
+    "rank": { "uz": "Birinchi toifali o'qituvchi", "ru": "Учитель первой категории", "en": "First-category teacher" },
+    "role": { "uz": "Tarix va huquq o'qituvchisi", "ru": "Учитель истории и права", "en": "History and law teacher" },
+    "exp": 11,
+    "days": { "uz": "Payshanba 15:00–17:00", "ru": "Четверг 15:00–17:00", "en": "Thursday 15:00–17:00" },
+    "bio": { "uz": "\"Zakovat\" intellektual klubi rahbari. Huquqiy targ'ibot tadbirlari tashkilotchisi.", "ru": "Руководитель интеллектуального клуба «Заковат». Организатор правовых мероприятий.", "en": "Leads the \"Zakovat\" quiz club and organises legal-awareness events." }
+  },
+  {
+    "id": 6, "dept": "Pedagoglar", "name": "Malika Yusupova",
+    "rank": { "uz": "Oliy toifali o'qituvchi", "ru": "Учитель высшей категории", "en": "Senior-category teacher" },
+    "role": { "uz": "Ingliz tili o'qituvchisi", "ru": "Учитель английского языка", "en": "English teacher" },
+    "exp": 13,
+    "days": { "uz": "Dushanba 15:00–17:00", "ru": "Понедельник 15:00–17:00", "en": "Monday 15:00–17:00" },
+    "bio": { "uz": "IELTS 8.0 sertifikati sohibi. Lingafon xonasi va ingliz tili klubiga rahbarlik qiladi.", "ru": "Обладатель сертификата IELTS 8.0. Руководит лингафонным кабинетом и английским клубом.", "en": "IELTS 8.0 holder; runs the language lab and English club." }
+  },
+  {
+    "id": 7, "dept": "Murabbiylar", "name": "Bekzod Nazarov",
+    "rank": { "uz": "Kapitan", "ru": "Капитан", "en": "Captain" },
+    "role": { "uz": "Jismoniy tayyorgarlik kafedrasi boshlig'i", "ru": "Начальник кафедры физической подготовки", "en": "Head of physical training" },
+    "exp": 12,
+    "days": { "uz": "Juma 15:00–17:00", "ru": "Пятница 15:00–17:00", "en": "Friday 15:00–17:00" },
+    "bio": { "uz": "Sport ustasi (kurash). Litsey terma jamoasini viloyat va respublika musobaqalariga tayyorlaydi.", "ru": "Мастер спорта (кураш). Готовит сборную лицея к областным и республиканским соревнованиям.", "en": "Master of sport in kurash; trains the lyceum team for regional and national contests." }
+  },
+  {
+    "id": 8, "dept": "Murabbiylar", "name": "Sardor Qodirov",
+    "rank": { "uz": "Katta leytenant", "ru": "Старший лейтенант", "en": "Senior lieutenant" },
+    "role": { "uz": "Saf tayyorgarligi murabbiyi", "ru": "Инструктор строевой подготовки", "en": "Drill instructor" },
+    "exp": 7,
+    "days": { "uz": "Shanba 10:00–12:00", "ru": "Суббота 10:00–12:00", "en": "Saturday 10:00–12:00" },
+    "bio": { "uz": "Faxriy qorovul rotasida xizmat qilgan. Saf ko'riklari va paradlarga tayyorgarlikka mas'ul.", "ru": "Служил в роте почётного караула. Отвечает за подготовку к строевым смотрам и парадам.", "en": "Served in the honour guard; responsible for drill reviews and parades." }
+  }
+]

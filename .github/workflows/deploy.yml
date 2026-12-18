@@ -1,0 +1,49 @@
+# main branch'ga push → build → serverga yuklash → qayta ishga tushirish
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --legacy-peer-deps
+      - run: npm run lint
+
+      - run: npm run build
+        env:
+          NUXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+
+      # .output (server + public) va admin skripti bitta arxivga
+      - name: Pack release
+        run: |
+          mkdir -p .output/scripts
+          cp scripts/admin-user.mjs .output/scripts/
+          tar czf release.tgz -C .output .
+
+      - name: Upload & switch release
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_TARGET: ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          scp release.tgz deploy/server-deploy.sh "$SSH_TARGET:/var/www/samalivv/tmp/"
+          ssh "$SSH_TARGET" "bash /var/www/samalivv/tmp/server-deploy.sh ${GITHUB_SHA::7}"

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1, "name": "Azizbek Xolmatov", "year": 2019,
+    "tag": { "uz": "Bitiruvchi", "ru": "Выпускник", "en": "Graduate" },
+    "path": { "uz": "Litsey → IIV Akademiyasi → Tergov boshqarmasi", "ru": "Лицей → Академия МВД → Следственное управление", "en": "Lyceum → MIA Academy → Investigation department" },
+    "quote": { "uz": "Litseyda o'rgangan intizom hayotimning har bir kunida menga yo'l ko'rsatadi.", "ru": "Дисциплина, которой я научился в лицее, направляет меня каждый день.", "en": "The discipline I learned at the lyceum guides me every single day." },
+    "ach": [
+      { "uz": "IIV Akademiyasini imtiyozli diplom bilan tamomlagan", "ru": "Окончил Академию МВД с отличием", "en": "Graduated from the MIA Academy with honours" },
+      { "uz": "\"Mard o'g'lon\" ko'krak nishoni", "ru": "Нагрудный знак «Мард ўғлон»", "en": "\"Mard o'g'lon\" badge" }
+    ]
+  },
+  {
+    "id": 2, "name": "Javohir Murodov", "year": 2024,
+    "tag": { "uz": "Olimpiada g'olibi", "ru": "Победитель олимпиады", "en": "Olympiad winner" },
+    "path": { "uz": "Litsey → Matematika olimpiadasi → O'zMU", "ru": "Лицей → Олимпиада по математике → НУУз", "en": "Lyceum → Math olympiad → National University" },
+    "quote": { "uz": "Ustozlarim menga masalani emas, fikrlashni o'rgatdi.", "ru": "Учителя научили меня не решать задачи, а думать.", "en": "My teachers taught me not just to solve problems but to think." },
+    "ach": [
+      { "uz": "Respublika matematika olimpiadasi — I o'rin", "ru": "Республиканская олимпиада по математике — 1 место", "en": "National math olympiad — 1st place" },
+      { "uz": "Davlat granti asosida OTMga qabul", "ru": "Поступил в вуз на госгрант", "en": "Admitted to university on a state grant" }
+    ]
+  },
+  {
+    "id": 3, "name": "Sherzod Ismoilov", "year": 2022,
+    "tag": { "uz": "Sport", "ru": "Спорт", "en": "Sport" },
+    "path": { "uz": "Litsey → Kurash bo'yicha terma jamoa → Sport ustasi", "ru": "Лицей → Сборная по курашу → Мастер спорта", "en": "Lyceum → National kurash team → Master of sport" },
+    "quote": { "uz": "Har kuni ertalabki mashg'ulot — g'alabaning boshlanishi.", "ru": "Каждая утренняя тренировка — начало победы.", "en": "Every morning workout is where a victory begins." },
+    "ach": [
+      { "uz": "Osiyo chempionati — bronza medali", "ru": "Чемпионат Азии — бронзовая медаль", "en": "Asian championship — bronze medal" },
+      { "uz": "Respublika chempioni (2021, 2022)", "ru": "Чемпион республики (2021, 2022)", "en": "National champion (2021, 2022)" }
+    ]
+  },
+  {
+    "id": 4, "name": "Umid Saidov", "year": 2025,
+    "tag": { "uz": "Zakovat", "ru": "Заковат", "en": "Zakovat" },
+    "path": { "uz": "Litsey → \"Zakovat\" respublika finali → IIV Akademiyasi", "ru": "Лицей → Республиканский финал «Заковат» → Академия МВД", "en": "Lyceum → National \"Zakovat\" final → MIA Academy" },
+    "quote": { "uz": "Jamoa bo'lib fikrlash — eng kuchli qurol.", "ru": "Думать командой — самое сильное оружие.", "en": "Thinking as a team is the strongest weapon." },
+    "ach": [
+      { "uz": "\"Zakovat\" viloyat bosqichi g'olibi", "ru": "Победитель областного этапа «Заковат»", "en": "Regional \"Zakovat\" winner" },
+      { "uz": "Kursantlar kengashi raisi", "ru": "Председатель совета курсантов", "en": "Chair of the cadet council" }
+    ]
+  }
+]

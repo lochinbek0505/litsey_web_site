@@ -1,0 +1,56 @@
+{
+  "results": [
+    {
+      "year": 2026,
+      "applicants": 1180,
+      "admitted": 300
+    },
+    {
+      "year": 2025,
+      "applicants": 1094,
+      "admitted": 300
+    },
+    {
+      "year": 2024,
+      "applicants": 962,
+      "admitted": 275
+    },
+    {
+      "year": 2023,
+      "applicants": 871,
+      "admitted": 275
+    }
+  ],
+  "campaign": {
+    "year": 2027,
+    "seats": 300,
+    "start": "2027-06-01T09:00:00+05:00",
+    "end": "2027-07-15T18:00:00+05:00",
+    "steps": [
+      {
+        "key": "apply",
+        "icon": "file",
+        "start": "2027-06-01T09:00:00+05:00",
+        "end": "2027-07-15T18:00:00+05:00"
+      },
+      {
+        "key": "medical",
+        "icon": "shield",
+        "start": "2027-07-01T09:00:00+05:00",
+        "end": "2027-07-20T18:00:00+05:00"
+      },
+      {
+        "key": "fitness",
+        "icon": "target",
+        "start": "2027-07-21T09:00:00+05:00",
+        "end": "2027-07-31T18:00:00+05:00"
+      },
+      {
+        "key": "test",
+        "icon": "graduation",
+        "start": "2027-08-01T09:00:00+05:00",
+        "end": "2027-08-07T18:00:00+05:00"
+      }
+    ]
+  }
+}
