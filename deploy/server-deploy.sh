@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Serverda root sifatida ishlaydi (GitHub Actions ssh orqali chaqiradi, yoki qo'lda).
-# repo/ dagi kodni build qiladi → releases/<sana>-<sha> ga ko'chiradi → `current`ni almashtiradi →
+# /root/litsey_web_site dagi kodni build qiladi → releases/<sana>-<sha> ga ko'chiradi → `current`ni almashtiradi →
 # servisni qayta ishga tushiradi; sog'lik tekshiruvidan o'tmasa — oldingi relizga qaytaradi.
 set -euo pipefail
 
 APP=/var/www/samalivv
-REPO="$APP/repo"
+REPO=/root/litsey_web_site
 
 cd "$REPO"
 SHA=$(git rev-parse --short HEAD)
@@ -14,7 +14,8 @@ SHA=$(git rev-parse --short HEAD)
 set -a; . "$APP/shared/.env"; set +a
 
 npm ci --legacy-peer-deps --no-audit --no-fund
-npm run build
+# 1 GB RAM'li serverda build xotira yetmay o'lmasligi uchun (swap bilan birga)
+NODE_OPTIONS=--max-old-space-size=1536 npm run build
 
 REL="$APP/releases/$(date +%Y%m%d-%H%M%S)-$SHA"
 mkdir -p "$REL/scripts"

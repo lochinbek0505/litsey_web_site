@@ -37,7 +37,7 @@ jobs:
           echo "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           ssh "root@$SSH_HOST" "set -e
-            cd /var/www/samalivv/repo
+            cd /root/litsey_web_site
             git fetch --prune origin main
             git reset --hard $GITHUB_SHA
             bash deploy/server-deploy.sh"
