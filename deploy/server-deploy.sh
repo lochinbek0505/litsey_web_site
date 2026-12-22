@@ -22,11 +22,17 @@ mkdir -p "$REL/scripts"
 cp -a .output/. "$REL/"
 cp scripts/admin-user.mjs "$REL/scripts/"
 
-PREV=$(readlink -f "$APP/current" || true)
+# Faqat haqiqiy oldingi reliz (birinchi deployda `current` yo'q — readlink -f yo'lning o'zini qaytaradi)
+PREV=""
+if [ -L "$APP/current" ] && [ -d "$(readlink -f "$APP/current")" ]; then
+  PREV=$(readlink -f "$APP/current")
+fi
+# Buzilgan (o'ziga ishora qiluvchi) symlink qolgan bo'lsa — tozalaymiz
+[ -L "$APP/current" ] && [ -z "$PREV" ] && rm -f "$APP/current"
 ln -sfn "$REL" "$APP/current"
 systemctl restart samalivv
 
-for _ in $(seq 1 30); do
+for _ in $(seq 1 60); do
   if curl -fsS -o /dev/null http://127.0.0.1:3000/api/public/settings; then
     echo "OK: $REL"
     # oxirgi 5 ta relizni qoldiramiz
@@ -37,7 +43,7 @@ for _ in $(seq 1 30); do
 done
 
 echo "XATO: yangi reliz javob bermadi (journalctl -u samalivv -n 100)" >&2
-if [ -n "$PREV" ] && [ -d "$PREV" ]; then
+if [ -n "$PREV" ] && [ -d "$PREV" ] && [ "$PREV" != "$REL" ]; then
   echo "Oldingi relizga qaytarilmoqda: $PREV" >&2
   ln -sfn "$PREV" "$APP/current"
   systemctl restart samalivv
