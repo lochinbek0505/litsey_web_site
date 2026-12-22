@@ -480,6 +480,8 @@ nginx -t && systemctl reload nginx
 |---|---|
 | `502 Bad Gateway` | Node ishlamayapti: `systemctl status samalivv`, `journalctl -u samalivv -n 100` |
 | Build `JavaScript heap out of memory` / `Killed` | RAM kam — swap qo'shing (2-qadam) |
+| `sharp` ... `require v2 microarchitecture` | VPS protsessorida SSE4.2 yo'q — `sharp` 0.32.6 ga qotirilgan (0.33+ ga ko'tarmang). Yoki hosting'dan CPU turini `host` qilishni so'rang |
+| `Too many levels of symbolic links` | Buzilgan `current`: `rm -f /var/www/samalivv/current` va deployni qayta ishga tushiring |
 | `node:sqlite` xatosi | Node < 22.13 — `node -v`, NodeSource 22 ni qayta o'rnating |
 | Admin'ga kirib bo'lmaydi | HTTPS yo'q (cookie `Secure`) yoki `Host` noto'g'ri uzatilgan — nginx `proxy_set_header Host $host` |
 | Rasm yuklashda `413` | nginx `client_max_body_size` ni oshiring |
